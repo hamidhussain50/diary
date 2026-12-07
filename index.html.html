@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Inkwell">
+<meta name="theme-color" content="#f4eee3">
+<meta name="referrer" content="no-referrer">
+<title>Inkwell — Private Diary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+/* ============ THEMES ============ */
+:root, [data-theme="paper"] {
+  --bg:#f4eee3; --bg2:#ede4d3; --surface:#fffcf6; --surface2:#f7f1e6; --ink:#211c16; --ink2:#4a4137; --muted:#8a7e6f;
+  --line:#e6dccb; --accent:#b0532c; --accent-ink:#fff; --accent-soft:#f3e0d3; --gold:#b68a2e; --glass:rgba(255,252,246,.72);
+  --shadow:0 1px 2px rgba(60,40,20,.05), 0 8px 28px -12px rgba(60,40,20,.18); --blob1:#f0c9a8; --blob2:#d9c6e6; --blob3:#c9dccf;
+  --danger:#b3261e; --ok:#3d7a4f;
+}
+[data-theme="midnight"] {
+  --bg:#0e1117; --bg2:#141924; --surface:#161b25; --surface2:#1c2230; --ink:#ede7dc; --ink2:#c9c1b4; --muted:#8a8578;
+  --line:#272e3d; --accent:#e3a857; --accent-ink:#1a1408; --accent-soft:#2c2618; --gold:#e3a857; --glass:rgba(22,27,37,.72);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6); --blob1:#3b2c4f; --blob2:#1f3b4a; --blob3:#4a3420;
+  --danger:#f2766b; --ok:#7cc496;
+}
+[data-theme="dusk"] {
+  --bg:#f3eef3; --bg2:#e9e0ea; --surface:#fdfaff; --surface2:#f4eef6; --ink:#241a2b; --ink2:#4b3d55; --muted:#867892;
+  --line:#e3d8e7; --accent:#7b3f8c; --accent-ink:#fff; --accent-soft:#ecdff0; --gold:#a6794a; --glass:rgba(253,250,255,.72);
+  --shadow:0 1px 2px rgba(50,20,60,.05), 0 8px 28px -12px rgba(50,20,60,.2); --blob1:#e8c3d6; --blob2:#c8cdf0; --blob3:#f0dcc0;
+  --danger:#b3261e; --ok:#3d7a4f;
+}
+[data-theme="forest"] {
+  --bg:#0f1512; --bg2:#141c18; --surface:#16201b; --surface2:#1c2822; --ink:#e7ede5; --ink2:#c2ccc0; --muted:#83917f;
+  --line:#25332c; --accent:#8fc79a; --accent-ink:#0d1a12; --accent-soft:#1f3328; --gold:#d9b86a; --glass:rgba(22,32,27,.72);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6); --blob1:#21402f; --blob2:#3a3a22; --blob3:#1d3540;
+  --danger:#f2766b; --ok:#8fc79a;
+}
+:root { --display:'Fraunces', Georgia, serif; --ui:'Plus Jakarta Sans', system-ui, sans-serif; --write:'Newsreader', Georgia, serif; --write-size:19px; --r:18px; --r-sm:12px; }
+[data-font="sans"] { --write:'Plus Jakarta Sans', system-ui, sans-serif; }
+[data-font="hand"] { --write:'Caveat', 'Segoe Print', cursive; }
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--ui);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5;overflow:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:radial-gradient(40% 35% at 15% 10%, var(--blob1) 0%, transparent 70%),radial-gradient(35% 30% at 90% 20%, var(--blob2) 0%, transparent 70%),radial-gradient(40% 40% at 70% 95%, var(--blob3) 0%, transparent 70%);opacity:.55;filter:blur(20px)}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme="midnight"] body::after,[data-theme="forest"] body::after{mix-blend-mode:screen;opacity:.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+::selection{background:var(--accent-soft)}
+.serif{font-family:var(--display)}
+
+/* ============ BUTTONS / INPUTS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s, background .2s, box-shadow .2s, opacity .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 6px 18px -8px var(--accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--surface2)}
+.btn.soft{background:var(--surface2)}
+.btn.soft:hover{background:var(--accent-soft)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);transition:background .2s,color .2s}
+.icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.icon-btn.on{color:var(--gold)}
+.icon-btn.on .ico{fill:var(--gold)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.input{width:100%;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface);outline:none;transition:border .2s, box-shadow .2s}
+.input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.pw-wrap{position:relative}
+.pw-wrap .icon-btn{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.chip.tag::before{content:"#";color:var(--accent);font-weight:700}
+.chip button{color:var(--muted);font-size:14px;line-height:1;padding:0 0 0 2px}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px}
+.spacer{flex:1}
+
+/* ============ GATE (lock / setup) ============ */
+.gate{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;overflow:auto}
+.gate-card{width:min(440px,100%);background:var(--glass);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid var(--line);border-radius:28px;padding:40px 34px 30px;box-shadow:var(--shadow);animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.gate-card.wide{width:min(540px,100%)}
+.gate .mark{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin:0 auto 18px;background:linear-gradient(145deg,var(--accent),var(--gold));color:var(--accent-ink);box-shadow:0 14px 30px -12px var(--accent)}
+.gate .mark .ico{width:30px;height:30px}
+.gate h1{font-family:var(--display);font-weight:500;font-size:40px;letter-spacing:-.02em;text-align:center;margin:0 0 4px;font-variation-settings:"opsz" 144}
+.gate h1 em{font-style:italic;color:var(--accent)}
+.gate .sub{text-align:center;color:var(--muted);margin:0 0 26px}
+.gate .date-line{text-align:center;font-family:var(--display);font-style:italic;color:var(--ink2);font-size:17px;margin:-14px 0 24px}
+.gate .foot{display:flex;justify-content:center;gap:16px;margin-top:18px;font-size:13px}
+.gate .foot a,.link{color:var(--accent);cursor:pointer;text-decoration:none;font-weight:600}
+.gate .secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted);margin-top:22px}
+.gate .secure .ico{width:14px;height:14px}
+.gate .err{color:var(--danger);font-size:13px;min-height:20px;text-align:center;margin:4px 0 8px}
+.shake{animation:shake .4s}
+.strength{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.strength i{display:block;height:100%;width:0;transition:width .3s, background .3s}
+.rk{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;letter-spacing:.08em;text-align:center;background:var(--surface2);border:1px dashed var(--accent);border-radius:14px;padding:18px 10px;line-height:1.9;word-spacing:6px;user-select:all}
+.note{background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink2);margin:14px 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0;cursor:pointer}
+.check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px}
+.steps{counter-reset:s;padding:0;margin:0 0 16px;list-style:none;font-size:13.5px;color:var(--ink2)}
+.steps li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11px;display:grid;place-items:center}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--surface2);padding:1px 5px;border-radius:5px}
+
+/* ============ APP LAYOUT ============ */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:248px 1fr;height:100dvh;transition:filter .25s}
+.side{display:flex;flex-direction:column;padding:26px 16px 18px;border-right:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 24px;font-family:var(--display);font-size:25px;font-weight:500;letter-spacing:-.01em}
+.brand .m{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,var(--accent),var(--gold));color:var(--accent-ink)}
+.brand .m .ico{width:18px;height:18px}
+.brand em{color:var(--accent)}
+.new-btn{width:100%;padding:13px 16px;margin-bottom:20px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink2);font-weight:500;text-align:left;transition:background .2s,color .2s}
+.nav button:hover{background:var(--surface2);color:var(--ink)}
+.nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.streak-mini{padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.streak-mini b{font-family:var(--display);font-size:26px;font-weight:500}
+.streak-mini small{display:block;color:var(--muted);font-size:12px}
+.sync{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font-size:12.5px;color:var(--muted);background:var(--surface2);border:1px solid var(--line);cursor:pointer;text-align:left}
+.sync .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sync.ok .dot{background:var(--ok)}
+.sync.busy .dot{background:var(--gold);animation:pulse 1s infinite}
+.sync.bad .dot{background:var(--danger)}
+.lock-btn{justify-content:flex-start}
+main{overflow:auto;position:relative;scroll-behavior:smooth}
+.view{max-width:980px;margin:0 auto;padding:40px 40px 120px;animation:fade .35s ease both}
+.mtop,.tabbar{display:none}
+.page-head{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.page-head h1{font-family:var(--display);font-weight:400;font-size:44px;letter-spacing:-.025em;line-height:1.05;margin:0;font-variation-settings:"opsz" 144}
+.page-head h1 em{color:var(--accent)}
+.page-head .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ============ JOURNAL ============ */
+.today-card{display:flex;gap:22px;align-items:center;padding:26px 28px;margin-bottom:28px;position:relative;overflow:hidden}
+.today-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--accent-soft),transparent 70%)}
+.today-card .q{font-family:var(--display);font-size:24px;line-height:1.25;font-weight:400;margin:4px 0 6px;font-style:italic}
+.today-card .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.today-card .btn{position:relative;z-index:1}
+.toolbar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:220px;position:relative}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{padding-left:42px;border-radius:999px}
+.filter-sel{width:auto;border-radius:999px;padding:10px 34px 10px 14px;font-size:13.5px}
+.toggle-chip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;display:inline-flex;gap:6px;align-items:center}
+.toggle-chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.month-h{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px;position:sticky;top:0;z-index:2;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.month-h h2{font-family:var(--display);font-weight:400;font-size:26px;margin:0;letter-spacing:-.01em}
+.month-h span{color:var(--muted);font-size:13px}
+.feed{display:flex;flex-direction:column;gap:12px}
+.entry-card{display:grid;grid-template-columns:64px 1fr auto;gap:18px;padding:18px 20px;cursor:pointer;transition:transform .2s, box-shadow .2s, border-color .2s;animation:rise .4s ease both}
+.entry-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.date-col{text-align:center;border-right:1px solid var(--line);padding-right:14px}
+.date-col .dn{font-family:var(--display);font-size:34px;line-height:1;font-weight:400}
+.date-col .dw{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:600}
+.entry-card h3{font-family:var(--display);font-weight:500;font-size:20px;margin:2px 0 4px;letter-spacing:-.005em}
+.entry-card .ex{color:var(--ink2);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--write);font-size:16px;line-height:1.5}
+.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12.5px}
+.meta .ico{width:13px;height:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.side-col{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mood-big{font-size:26px;line-height:1}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--surface2)}
+.fav-star{width:16px;height:16px;fill:var(--gold);stroke:var(--gold)}
+mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.empty{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty .big{font-family:var(--display);font-size:28px;color:var(--ink);font-style:italic;margin-bottom:8px}
+
+/* ============ CALENDAR ============ */
+.cal-wrap{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+.cal{padding:22px}
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.cal-head h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 auto 0 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-grid .wd{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-bottom:6px}
+.day{aspect-ratio:1/1.05;border-radius:14px;border:1px solid transparent;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;transition:transform .15s,border-color .2s;font-size:14px}
+.day:hover{transform:scale(1.04);border-color:var(--line)}
+.day.out{opacity:.3}
+.day.has{background:var(--accent-soft)}
+.day.today{border-color:var(--accent);font-weight:700}
+.day.sel{outline:2px solid var(--accent);outline-offset:1px}
+.day .em{font-size:18px;line-height:1}
+.day .n{position:absolute;top:5px;right:7px;font-size:10px;color:var(--accent);font-weight:700}
+.day-panel{padding:22px;position:sticky;top:20px}
+.day-panel h3{font-family:var(--display);font-weight:400;font-size:24px;margin:0 0 4px}
+.mini-entry{padding:12px 14px;border-radius:12px;background:var(--surface2);margin-top:10px;cursor:pointer;transition:background .2s}
+.mini-entry:hover{background:var(--accent-soft)}
+.mini-entry b{font-family:var(--display);font-weight:500;font-size:16px}
+
+/* ============ INSIGHTS ============ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{padding:18px 20px}
+.stat .v{font-family:var(--display);font-size:36px;font-weight:400;line-height:1.1;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.panel{padding:22px 24px;margin-bottom:18px}
+.panel h3{font-family:var(--display);font-weight:500;font-size:20px;margin:0 0 4px}
+.panel .desc{color:var(--muted);font-size:13px;margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2 .panel{margin-bottom:0}
+.heat-scroll{overflow-x:auto;padding-bottom:4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--ui);fill:var(--muted);font-size:11px}
+.hbar{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.hbar .track{height:10px;border-radius:0 4px 4px 0;background:var(--surface2);overflow:hidden}
+.hbar .fill{height:100%;background:var(--accent);border-radius:0 4px 4px 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hbar .val{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.legend-scale{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);margin-top:10px}
+.legend-scale i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:500}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+#tip{position:fixed;z-index:100;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:7px 10px;border-radius:9px;opacity:0;transition:opacity .12s;max-width:240px;line-height:1.4;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+
+/* ============ MEMORIES ============ */
+.mem-hero{padding:30px;margin-bottom:22px;text-align:center;background:linear-gradient(140deg,var(--surface),var(--accent-soft))}
+.mem-hero .big{font-family:var(--display);font-size:30px;font-style:italic;margin:6px 0}
+.section-t{font-family:var(--display);font-weight:400;font-size:24px;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+.section-t small{font-family:var(--ui);font-size:13px;color:var(--muted)}
+
+/* ============ SETTINGS ============ */
+.set-sec{padding:24px 26px;margin-bottom:18px}
+.set-sec h3{font-family:var(--display);font-weight:500;font-size:21px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.set-sec > p{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+.set-row{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.set-row:first-of-type{border-top:0}
+.set-row .t{flex:1}
+.set-row .t b{display:block;font-weight:600;font-size:14.5px}
+.set-row .t span{font-size:13px;color:var(--muted)}
+.swatches{display:flex;gap:10px}
+.sw{width:42px;height:42px;border-radius:14px;border:2px solid var(--line);position:relative;overflow:hidden}
+.sw.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sw i{position:absolute;inset:auto 6px 6px auto;width:14px;height:14px;border-radius:50%}
+.switch{position:relative;width:44px;height:26px;border-radius:999px;background:var(--line);transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch.on{background:var(--accent)}
+.switch.on::after{transform:translateX(18px)}
+
+/* ============ EDITOR ============ */
+.editor{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;animation:slideUp .35s cubic-bezier(.2,.8,.2,1) both}
+.editor::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 0%,var(--accent-soft),transparent 70%);opacity:.7}
+.ed-top{position:relative;display:flex;align-items:center;gap:8px;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ed-top input{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 10px;font-size:13.5px;outline:none}
+.ed-status{font-size:12.5px;color:var(--muted);margin-left:6px}
+.ed-scroll{flex:1;overflow:auto;position:relative}
+.ed-page{max-width:760px;margin:0 auto;padding:36px 28px 140px}
+.ed-dateline{font-family:var(--display);font-style:italic;color:var(--accent);font-size:18px;margin-bottom:6px}
+.ed-title{width:100%;border:0;background:transparent;outline:none;font-family:var(--display);font-size:42px;font-weight:400;letter-spacing:-.02em;line-height:1.15;padding:0;margin-bottom:18px}
+.ed-title::placeholder{color:color-mix(in srgb,var(--muted) 60%,transparent)}
+.ed-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.moods{display:inline-flex;gap:4px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+.moods button{width:38px;height:38px;border-radius:50%;font-size:21px;line-height:1;filter:grayscale(.85);opacity:.55;transition:all .2s}
+.moods button:hover{filter:none;opacity:1;transform:scale(1.12)}
+.moods button.on{filter:none;opacity:1;background:var(--accent-soft);transform:scale(1.1)}
+.meta-input{display:inline-flex;align-items:center;gap:8px;padding:0 6px 0 14px;height:48px;border:1px solid var(--line);background:var(--surface);border-radius:999px;color:var(--muted)}
+.meta-input input,.meta-input select{border:0;background:transparent;outline:none;height:100%;min-width:0;color:var(--ink);font-size:14px}
+.meta-input input{width:150px}
+.tbar{display:flex;gap:2px;flex-wrap:wrap;padding:6px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;position:sticky;top:10px;z-index:3;margin-bottom:22px;width:fit-content}
+.tbar button{min-width:36px;height:34px;border-radius:9px;color:var(--ink2);font-weight:600;font-size:14px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center}
+.tbar button:hover{background:var(--surface2);color:var(--ink)}
+.tbar .sep{width:1px;background:var(--line);margin:6px 4px}
+.ed-body{min-height:42vh;outline:none;font-family:var(--write);font-size:var(--write-size);line-height:1.75;color:var(--ink);caret-color:var(--accent)}
+[data-font="hand"] .ed-body,[data-font="hand"] .reader-body{font-size:calc(var(--write-size) + 5px);line-height:1.55}
+.ed-body:empty::before{content:attr(data-ph);color:var(--muted);font-style:italic;pointer-events:none}
+.rich h2{font-family:var(--display);font-weight:500;font-size:1.45em;margin:1.1em 0 .4em;line-height:1.25}
+.rich h3{font-family:var(--display);font-weight:500;font-size:1.2em;margin:1em 0 .3em}
+.rich blockquote{margin:1em 0;padding:.3em 0 .3em 1.1em;border-left:3px solid var(--accent);color:var(--ink2);font-style:italic}
+.rich hr{border:0;text-align:center;margin:1.6em 0}
+.rich hr::after{content:"✦  ✦  ✦";color:var(--muted);letter-spacing:.4em;font-size:12px}
+.rich ul,.rich ol{padding-left:1.4em}
+.rich p,.rich div{margin:0 0 .2em}
+.ed-photos,.r-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0}
+.ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--surface2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center}
+.ph button .ico{width:14px;height:14px}
+.ed-extra{margin-top:26px;display:grid;gap:14px}
+.box{padding:18px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.box h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:8px}
+.grat input{width:100%;border:0;border-bottom:1px dashed var(--line);background:transparent;outline:none;padding:8px 0 8px 26px;font-family:var(--write);font-size:17px;position:relative}
+.grat .gl{position:relative}
+.grat .gl::before{content:attr(data-n);position:absolute;left:0;top:9px;font-family:var(--display);font-style:italic;color:var(--accent)}
+.tag-input{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag-input input{flex:1;min-width:140px;border:0;outline:none;background:transparent;padding:6px 2px}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.sugg button{font-size:12px;padding:4px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--muted)}
+.sugg button:hover{border-color:var(--accent);color:var(--accent)}
+.ed-foot{display:flex;gap:16px;color:var(--muted);font-size:12.5px;margin-top:20px}
+.prompt-pill{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--ink2);margin-bottom:18px;font-family:var(--display);font-style:italic;font-size:17px;animation:rise .3s both}
+.prompt-pill .ico{color:var(--accent);margin-top:3px}
+
+/* ============ READER / MODAL ============ */
+.scrim{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--ink) 35%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fade .2s both}
+.sheet{width:min(780px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--surface);border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.45);animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.sheet-top{position:sticky;top:0;display:flex;gap:4px;align-items:center;padding:12px 14px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}
+.reader{padding:34px 44px 44px}
+.reader .rd{font-family:var(--display);font-style:italic;color:var(--accent);font-size:18px}
+.reader h2.rt{font-family:var(--display);font-weight:400;font-size:40px;letter-spacing:-.02em;line-height:1.15;margin:6px 0 12px}
+.reader-body{font-family:var(--write);font-size:var(--write-size);line-height:1.8;margin-top:24px}
+.modal{width:min(440px,100%);background:var(--surface);border-radius:24px;padding:28px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.45);animation:rise .3s both}
+.modal h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 8px}
+.modal p{color:var(--ink2);margin:0 0 18px;font-size:14px}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.lightbox{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:grid;place-items:center;animation:fade .2s both;cursor:zoom-out}
+.lightbox img{max-width:94vw;max-height:92vh;border-radius:8px}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);z-index:60;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+body.veiled .app,body.veiled .editor,body.veiled .scrim{filter:blur(22px) saturate(.6)}
+.veil-msg{display:none}
+body.veiled .veil-msg{display:grid;position:fixed;inset:0;z-index:70;place-items:center;font-family:var(--display);font-size:22px;font-style:italic;color:var(--ink2)}
+.spin{width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:rot .7s linear infinite;display:inline-block}
+
+/* ============ PRINT ============ */
+#printArea{display:none}
+@media print{
+  body{overflow:visible;background:#fff;color:#111}
+  body::before,body::after{display:none}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;font-family:'Newsreader',Georgia,serif;color:#111}
+  .p-entry{page-break-inside:avoid;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #ccc}
+  .p-entry h2{font-family:'Fraunces',serif;font-weight:500;margin:4px 0}
+  .p-date{font-style:italic;color:#8a4a2a}
+  .p-photos img{max-width:30%;margin:4px;border-radius:6px}
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .side{display:none}
+  .mtop{display:flex;align-items:center;gap:6px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);position:relative;z-index:3}
+  .mtop .brand{padding:0;font-size:22px}
+  .mtop .sync{padding:6px 10px}
+  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:10;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:var(--shadow);justify-content:space-around;align-items:center}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--muted);padding:6px 8px;border-radius:14px;font-weight:600}
+  .tabbar button.active{color:var(--accent)}
+  .tabbar .fab{width:50px;height:50px;border-radius:17px;background:var(--accent);color:var(--accent-ink);justify-content:center;box-shadow:0 8px 20px -8px var(--accent);margin-top:-22px}
+  .tabbar .fab .ico{width:24px;height:24px}
+  .view{padding:24px 16px 130px}
+  .page-head h1{font-size:34px}
+  .entry-card{grid-template-columns:50px 1fr;gap:12px;padding:14px}
+  .entry-card .side-col{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}
+  .date-col .dn{font-size:28px}
+  .cal-wrap,.grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat .v{font-size:28px}
+  .day-panel{position:static}
+  .cal{padding:14px}
+  .day{border-radius:10px}
+  .day .em{font-size:15px}
+  .ed-page{padding:22px 18px 140px}
+  .ed-title{font-size:32px}
+  .ed-top{flex-wrap:wrap}
+  .reader{padding:24px 22px 34px}
+  .reader h2.rt{font-size:30px}
+  .today-card{flex-direction:column;align-items:flex-start;padding:22px}
+  .hide-m{display:none!important}
+  .scrim{padding:0;align-items:end}
+  .sheet{border-radius:24px 24px 0 0;max-height:94dvh}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate"></div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><span class="m" data-i="feather"></span><span>Ink<em>well</em></span></div>
+    <button class="btn primary new-btn" data-act="new"><span data-i="plus"></span>New entry</button>
+    <nav class="nav" id="nav">
+      <button data-view="journal"><span data-i="book"></span>Journal</button>
+      <button data-view="calendar"><span data-i="calendar"></span>Calendar</button>
+      <button data-view="memories"><span data-i="history"></span>Memories</button>
+      <button data-view="insights"><span data-i="chart"></span>Insights</button>
+      <button data-view="settings"><span data-i="sliders"></span>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div class="streak-mini" id="streakMini"></div>
+      <button class="sync" data-act="sync"><span class="dot"></span><span class="st">—</span></button>
+      <button class="btn ghost lock-btn" data-act="lock"><span data-i="lock"></span>Lock diary</button>
+    </div>
+  </aside>
+  <div class="mtop">
+    <div class="brand"><span class="m" data-i="feather"></span><span>Ink<em>well</em></span></div>
+    <span class="spacer"></span>
+    <button class="sync" data-act="sync"><span class="dot"></span><span class="st">—</span></button>
+    <button class="icon-btn" data-act="lock" title="Lock"><span data-i="lock"></span></button>
+  </div>
+  <main id="main"></main>
+  <nav class="tabbar" id="tabbar">
+    <button data-view="journal"><span data-i="book"></span>Journal</button>
+    <button data-view="calendar"><span data-i="calendar"></span>Calendar</button>
+    <button class="fab" data-act="new" aria-label="New entry"><span data-i="plus"></span></button>
+    <button data-view="insights"><span data-i="chart"></span>Insights</button>
+    <button data-view="more"><span data-i="sliders"></span>More</button>
+  </nav>
+</div>
+
+<div id="editor" class="editor" hidden></div>
+<div id="layer"></div>
+<div id="tip"></div>
+<div id="toast"></div>
+<div class="veil-msg">Inkwell is hidden while you're away</div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   INKWELL — private, end-to-end encrypted diary
+   - Data is encrypted in the browser (AES-256-GCM). A random data key is
+     wrapped by a key derived from your password (PBKDF2-SHA256, 600k).
+   - Only ciphertext ever leaves this device. Google Drive stores it in the
+     hidden app-data folder (scope: drive.appdata).
+   ===================================================================== */
+const DEFAULT_CLIENT_ID = ''; // ← optional: paste your Google OAuth Client ID here
+const VAULT_NAME = 'inkwell-vault.json';
+const SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+const PBKDF2_ITER = 600000;
+const RK_ITER = 200000;
+
+/* ---------------- utilities ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const te = new TextEncoder(), td = new TextDecoder();
+const pad = n => String(n).padStart(2, '0');
+const ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const todayStr = () => ds(new Date());
+const nowTime = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rand = n => crypto.getRandomValues(new Uint8Array(n));
+const uid = () => Date.now().toString(36) + [...rand(5)].map(b => b.toString(36).padStart(2, '0')).join('').slice(0, 7);
+function b64(buf) { const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); }
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtLong = s => pd(s).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtShort = s => pd(s).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtTime = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); const d = new Date(); d.setHours(h, m); return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); };
+const ago = ts => { const s = (Date.now() - ts) / 1000; if (s < 50) return 'just now'; if (s < 3600) return Math.round(s / 60) + 'm ago'; if (s < 86400) return Math.round(s / 3600) + 'h ago'; return Math.round(s / 86400) + 'd ago'; };
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+const ICONS = {
+  plus:'M12 5v14M5 12h14', x:'M18 6 6 18M6 6l12 12', search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',
+  book:'M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z',
+  calendar:'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  chart:'M3 3v18h18M7 15l4-4 3 3 6-7', history:'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2',
+  sliders:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+  lock:'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4',
+  star:'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+  pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  trash:'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6',
+  left:'m15 18-6-6 6-6', right:'m9 18 6-6-6-6', cloud:'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z',
+  image:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM21 15l-5-5L5 21M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  printer:'M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z',
+  download:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', upload:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+  sparkle:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z', feather:'M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8 2 22M17.5 15H9',
+  shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', refresh:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
+  heart:'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z',
+  palette:'M12 22a10 10 0 1 1 10-10c0 3-2 4-4 4h-2a2 2 0 0 0-1 3.7A1.5 1.5 0 0 1 12 22zM7.5 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 7.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM16.5 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  key:'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4',
+  database:'M12 8c4.97 0 9-1.34 9-3s-4.03-3-9-3-9 1.34-9 3 4.03 3 9 3zM21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5',
+  tag:'M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4zM7 7h.01', shuffle:'M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5'
+};
+const ico = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24"><path d="${ICONS[n]}"/></svg>`;
+const hydrateIcons = (root = document) => $$('[data-i]', root).forEach(el => { el.outerHTML = ico(el.dataset.i); });
+
+const MOODS = [null,
+  { e: '😞', n: 'Awful' }, { e: '😕', n: 'Low' }, { e: '😐', n: 'Okay' }, { e: '🙂', n: 'Good' }, { e: '😄', n: 'Great' }];
+const WEATHER = [['', 'Weather'], ['☀️', 'Sunny'], ['⛅', 'Partly cloudy'], ['☁️', 'Cloudy'], ['🌧️', 'Rainy'], ['⛈️', 'Stormy'], ['🌫️', 'Foggy'], ['🌬️', 'Windy'], ['❄️', 'Cold'], ['🔥', 'Hot']];
+const SUGGESTED_TAGS = ['family', 'work', 'faith', 'health', 'friends', 'travel', 'learning', 'gratitude', 'ideas', 'goals', 'milestone', 'reflection'];
+const PROMPTS = [
+  'What made you smile today, even for a moment?', 'What is something you learned today?', 'Describe today in three words — then explain them.',
+  'Who did you talk to today, and how did it make you feel?', 'What is weighing on your mind right now?', 'What are you looking forward to this week?',
+  'What would you tell yourself from one year ago?', 'What small win deserves celebrating today?', 'Where did your energy go today?',
+  'What did you do today that your future self will thank you for?', 'Write about a moment you want to remember forever.', 'What challenged you today and how did you respond?',
+  'What are you grateful for that you usually take for granted?', 'If today had a soundtrack, what would it be?', 'What decision are you facing, and what does your heart say?',
+  'Describe a place you felt at peace recently.', 'What is one thing you want to do differently tomorrow?', 'What did you notice today that others might have missed?',
+  'Write a short letter to someone you love.', 'What fear would you let go of if you could?', 'What did your prayers or quiet moments bring you today?',
+  'What is a dream you have not told anyone about?', 'How did you take care of yourself today?', 'What surprised you today?'
+];
+
+/* ---------------- prefs (non-sensitive, local only) ---------------- */
+const PREF_KEY = 'inkwell.prefs';
+const prefs = Object.assign({ theme: 'paper', font: 'serif', size: 19, autoLock: 5, blur: true, drive: false, clientId: '' }, JSON.parse(localStorage.getItem(PREF_KEY) || '{}'));
+const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+function applyPrefs() {
+  document.documentElement.dataset.theme = prefs.theme;
+  document.documentElement.dataset.font = prefs.font;
+  document.documentElement.style.setProperty('--write-size', prefs.size + 'px');
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  $('meta[name=theme-color]').setAttribute('content', bg);
+}
+
+/* ---------------- IndexedDB (stores only ciphertext) ---------------- */
+const idb = (() => {
+  let p;
+  const db = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('inkwell', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = async (mode, fn) => { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('kv', mode); const r = fn(t.objectStore('kv')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); };
+  return { get: k => tx('readonly', s => s.get(k)), set: (k, v) => tx('readwrite', s => s.put(v, k)), del: k => tx('readwrite', s => s.delete(k)), clear: () => tx('readwrite', s => s.clear()), keys: () => tx('readonly', s => s.getAllKeys()) };
+})();
+
+/* ---------------- crypto ---------------- */
+async function kdf(secret, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', te.encode(secret.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(key, bytes) { const iv = rand(12); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes); return { iv: b64(iv), ct: b64(ct) }; }
+async function open_(key, o) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(o.iv) }, key, unb64(o.ct))); }
+const importDek = raw => crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+async function sealBin(key, bytes) { const iv = rand(12); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)); const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out; }
+async function openBin(key, buf) { const b = new Uint8Array(buf); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))); }
+const B32 = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genRecovery() { const b = rand(24); let s = ''; for (const x of b) s += B32[x & 31]; return s.match(/.{4}/g).join('-'); }
+const normRk = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function unwrapWithPassword(vault, pw) { const kek = await kdf(pw, unb64(vault.kdf.salt), vault.kdf.iter); return open_(kek, vault.wrap.pw); }
+async function unwrapWithRecovery(vault, rk) { const k = await kdf(normRk(rk), unb64(vault.wrap.rk.salt), vault.wrap.rk.iter); return open_(k, vault.wrap.rk); }
+async function wrapPassword(vault, raw, pw) { const salt = rand(16); const kek = await kdf(pw, salt, PBKDF2_ITER); vault.kdf = { name: 'PBKDF2-SHA256', iter: PBKDF2_ITER, salt: b64(salt) }; vault.wrap.pw = await seal(kek, raw); vault.keyUpdatedAt = Date.now(); }
+async function wrapRecovery(vault, raw, rk) { const salt = rand(16); const k = await kdf(normRk(rk), salt, RK_ITER); vault.wrap.rk = { salt: b64(salt), iter: RK_ITER, ...(await seal(k, raw)) }; vault.keyUpdatedAt = Date.now(); }
+function pwStrength(p) { let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++; if (p.length >= 16) s++; return Math.min(5, s); }
+
+/* ---------------- state ---------------- */
+const S = { vault: null, dek: null, data: null, view: 'journal', filters: { q: '', mood: '', tag: '', fav: false }, cal: null, calSel: null, range: 90, editing: null, lastSync: 0, sync: 'idle', remoteDirty: false, localPending: false, photoUrls: new Map(), lastActivity: Date.now(), hiddenAt: 0 };
+const emptyData = () => ({ v: 1, entries: {}, deleted: {} });
+const entries = () => Object.values(S.data.entries).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time) || b.createdAt - a.createdAt);
+
+/* ---------------- Google Drive ---------------- */
+const drive = {
+  token: null, exp: 0, client: null, pending: null, clientIdUsed: null,
+  clientId() { return (prefs.clientId || DEFAULT_CLIENT_ID || '').trim(); },
+  ready() { return !!(window.google && google.accounts && google.accounts.oauth2); },
+  init() {
+    const id = this.clientId();
+    if (!id || !this.ready()) return false;
+    if (this.client && this.clientIdUsed === id) return true;
+    this.clientIdUsed = id;
+    this.client = google.accounts.oauth2.initTokenClient({ client_id: id, scope: SCOPE, callback: r => this.onToken(r), error_callback: e => this.onToken({ error: e && e.type || 'popup_failed' }) });
+    return true;
+  },
+  valid() { return !!this.token && Date.now() < this.exp - 60000; },
+  request(prompt = '') { return new Promise(res => { if (!this.init()) return res(false); this.pending = res; try { this.client.requestAccessToken({ prompt }); } catch (e) { this.pending = null; res(false); } }); },
+  onToken(r) {
+    const p = this.pending; this.pending = null;
+    if (r && r.access_token) {
+      this.token = r.access_token; this.exp = Date.now() + (Number(r.expires_in) || 3600) * 1000;
+      sessionStorage.setItem('inkwell.tok', JSON.stringify({ t: this.token, e: this.exp }));
+      p && p(true); if (S.dek) syncNow();
+    } else { p && p(false); if (S.dek) setSync('reconnect'); }
+  },
+  restore() { try { const o = JSON.parse(sessionStorage.getItem('inkwell.tok') || 'null'); if (o && o.e > Date.now()) { this.token = o.t; this.exp = o.e; } } catch {} },
+  forget() { if (this.token && this.ready()) try { google.accounts.oauth2.revoke(this.token, () => {}); } catch {} this.token = null; this.exp = 0; sessionStorage.removeItem('inkwell.tok'); },
+  async api(url, opts = {}) {
+    if (!this.valid()) throw new Error('auth');
+    const r = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: 'Bearer ' + this.token } });
+    if (r.status === 401) { this.token = null; sessionStorage.removeItem('inkwell.tok'); throw new Error('auth'); }
+    if (!r.ok) { const t = await r.text().catch(() => ''); const e = new Error('Drive ' + r.status + ' ' + t.slice(0, 160)); e.status = r.status; throw e; }
+    return r;
+  },
+  async find(name) {
+    const q = encodeURIComponent(`name='${name}' and trashed=false`);
+    const j = await (await this.api(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,version,modifiedTime)&orderBy=modifiedTime desc&pageSize=10`)).json();
+    return j.files && j.files[0] || null;
+  },
+  async meta(id) { return (await this.api(`https://www.googleapis.com/drive/v3/files/${id}?fields=id,version,modifiedTime`)).json(); },
+  async download(id) { return this.api(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`); },
+  async create(name, body, mime) {
+    const bd = 'inkwell' + uid();
+    const blob = new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, parents: ['appDataFolder'] })}\r\n--${bd}\r\nContent-Type: ${mime}\r\n\r\n`, body, `\r\n--${bd}--`]);
+    return (await this.api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,version', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${bd}` }, body: blob })).json();
+  },
+  async update(id, body, mime) { return (await this.api(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media&fields=id,version`, { method: 'PATCH', headers: { 'Content-Type': mime }, body })).json(); },
+  async remove(id) { try { await this.api(`https://www.googleapis.com/drive/v3/files/${id}`, { method: 'DELETE' }); } catch (e) { if (e.status !== 404) throw e; } },
+  async listAll() {
+    let out = [], tok = '';
+    do { const j = await (await this.api(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=nextPageToken,files(id,name)&pageSize=1000${tok ? '&pageToken=' + tok : ''}`)).json(); out = out.concat(j.files || []); tok = j.nextPageToken; } while (tok);
+    return out;
+  }
+};
+
+/* ---------------- save / sync ---------------- */
+async function sealLocal() {
+  if (!S.dek || !S.data) return;
+  S.vault.data = await seal(S.dek, te.encode(JSON.stringify(S.data)));
+  S.vault.updatedAt = Date.now();
+  await idb.set('vault', S.vault);
+  S.localPending = false;
+}
+const syncSoon = debounce(() => syncNow(), 2500);
+const sealSoon = debounce(async () => { await sealLocal(); if (prefs.drive) syncSoon(); else setSync('local'); }, 700);
+function markDirty() { S.remoteDirty = true; S.localPending = true; setSync('saving'); sealSoon(); }
+async function getSyncState() { return (await idb.get('sync')) || { fileId: null, version: null, atts: {} }; }
+function mergeData(a, b) {
+  for (const [id, t] of Object.entries(b.deleted || {})) a.deleted[id] = Math.max(a.deleted[id] || 0, t);
+  for (const [id, e] of Object.entries(b.entries || {})) { const m = a.entries[id]; if (!m || (e.updatedAt || 0) > (m.updatedAt || 0)) a.entries[id] = e; }
+  for (const id of Object.keys(a.deleted)) { const e = a.entries[id]; if (e && (e.updatedAt || 0) <= a.deleted[id]) delete a.entries[id]; }
+}
+let syncing = false, syncAgain = false;
+async function syncNow(force) {
+  if (!S.dek) return;
+  if (!prefs.drive) { if (S.localPending) await sealLocal(); setSync('local'); return; }
+  if (!drive.valid()) { if (S.localPending) await sealLocal(); setSync('reconnect'); return; }
+  if (syncing) { syncAgain = true; return; }
+  syncing = true; setSync('syncing');
+  try {
+    const s = await getSyncState();
+    if (!s.fileId) { const f = await drive.find(VAULT_NAME); if (f) { s.fileId = f.id; s.version = null; } }
+    let remote = null;
+    if (s.fileId) {
+      let m = null;
+      try { m = await drive.meta(s.fileId); } catch (e) { if (e.status === 404) { s.fileId = null; s.version = null; } else throw e; }
+      if (m && m.version !== s.version) remote = await (await drive.download(s.fileId)).json();
+    }
+    if (remote) {
+      if (remote.app !== 'inkwell') throw new Error('The Drive file is not an Inkwell vault');
+      if ((remote.keyUpdatedAt || 0) > (S.vault.keyUpdatedAt || 0)) { S.vault.kdf = remote.kdf; S.vault.wrap = remote.wrap; S.vault.keyUpdatedAt = remote.keyUpdatedAt; }
+      if (remote.data) {
+        let rd; try { rd = JSON.parse(td.decode(await open_(S.dek, remote.data))); } catch { throw new Error('A different diary (different key) already exists in this Google account'); }
+        const before = JSON.stringify(S.data.entries).length;
+        mergeData(S.data, rd);
+        if (JSON.stringify(S.data.entries).length !== before && !S.editing) render();
+      }
+    }
+    if (remote || S.remoteDirty || !s.fileId || force) {
+      S.remoteDirty = false;
+      await sealLocal();
+      const body = JSON.stringify(S.vault);
+      const res = s.fileId ? await drive.update(s.fileId, body, 'application/json') : await drive.create(VAULT_NAME, body, 'application/json');
+      s.fileId = res.id; s.version = res.version;
+    }
+    await syncAttachments(s);
+    await idb.set('sync', s);
+    S.lastSync = Date.now(); setSync('ok');
+  } catch (e) {
+    console.warn('sync', e);
+    if (e.message === 'auth') setSync('reconnect'); else if (!navigator.onLine) setSync('offline'); else { setSync('error'); toast(e.message.slice(0, 120)); }
+  } finally { syncing = false; if (syncAgain) { syncAgain = false; setTimeout(syncNow, 400); } }
+}
+function referencedPhotos() { const set = new Set(); for (const e of Object.values(S.data.entries)) (e.photos || []).forEach(p => set.add(p.id)); if (S.editing) (S.editing.photos || []).forEach(p => set.add(p.id)); return set; }
+async function syncAttachments(s) {
+  s.atts = s.atts || {};
+  const ref = referencedPhotos();
+  for (const id of ref) {
+    if (s.atts[id]) continue;
+    const local = await idb.get('att:' + id);
+    if (!local) continue; // belongs to another device; fetched on demand
+    const r = await drive.create('att-' + id + '.bin', new Blob([local]), 'application/octet-stream');
+    s.atts[id] = r.id;
+  }
+  for (const [id, fid] of Object.entries(s.atts)) if (!ref.has(id)) { await drive.remove(fid); delete s.atts[id]; await idb.del('att:' + id); }
+}
+function setSync(st) {
+  S.sync = st;
+  const map = {
+    idle: ['', '—'], saving: ['busy', 'Saving…'], syncing: ['busy', 'Syncing…'], ok: ['ok', 'Synced · ' + (S.lastSync ? ago(S.lastSync) : 'now')],
+    local: ['ok', 'Saved on this device'], reconnect: ['bad', 'Tap to reconnect Drive'], offline: ['bad', 'Offline · saved locally'], error: ['bad', 'Sync error · retry']
+  };
+  const [cls, txt] = map[st] || map.idle;
+  $$('.sync').forEach(b => { b.className = 'sync ' + cls; $('.st', b).textContent = txt; });
+}
+
+/* ---------------- photos ---------------- */
+async function addPhotoFiles(files) {
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    try {
+      const bmp = await createImageBitmap(f).catch(async () => { const img = new Image(); img.src = URL.createObjectURL(f); await img.decode(); return img; });
+      const max = 1600, sc = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas'); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .84));
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const id = uid();
+      await idb.set('att:' + id, await sealBin(S.dek, bytes));
+      S.photoUrls.set(id, URL.createObjectURL(blob));
+      S.editing.photos = S.editing.photos || []; S.editing.photos.push({ id, w: c.width, h: c.height });
+    } catch (e) { console.warn(e); toast('Could not read that image'); }
+  }
+  touchEditing(); renderEdPhotos();
+}
+async function photoUrl(id) {
+  if (S.photoUrls.has(id)) return S.photoUrls.get(id);
+  let enc = await idb.get('att:' + id);
+  if (!enc && prefs.drive && drive.valid()) {
+    try { const s = await getSyncState(); let fid = s.atts && s.atts[id]; if (!fid) { const f = await drive.find('att-' + id + '.bin'); fid = f && f.id; } if (fid) { enc = new Uint8Array(await (await drive.download(fid)).arrayBuffer()); await idb.set('att:' + id, enc); } } catch (e) { console.warn(e); }
+  }
+  if (!enc || !S.dek) return '';
+  const raw = await openBin(S.dek, enc);
+  const url = URL.createObjectURL(new Blob([raw], { type: 'image/jpeg' }));
+  S.photoUrls.set(id, url); return url;
+}
+function loadPhotos(root) { $$('img[data-att]', root).forEach(async img => { const u = await photoUrl(img.dataset.att); if (u) img.src = u; else img.alt = 'Photo unavailable offline'; }); }
+
+/* ---------------- sanitize rich text ---------------- */
+const ALLOWED = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'H2', 'H3', 'P', 'DIV', 'BR', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'HR']);
+const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'IMG', 'SVG', 'MATH', 'TEMPLATE', 'LINK', 'META', 'VIDEO', 'AUDIO', 'FORM', 'INPUT']);
+function sanitize(html) {
+  const t = document.createElement('template'); t.innerHTML = html || '';
+  (function walk(n) {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 1) {
+        if (DROP.has(c.tagName)) { c.remove(); continue; }
+        walk(c);
+        if (!ALLOWED.has(c.tagName)) { c.replaceWith(...c.childNodes); continue; }
+        for (const a of [...c.attributes]) c.removeAttribute(a.name);
+      } else if (c.nodeType !== 3) c.remove();
+    }
+  })(t.content);
+  return t.innerHTML;
+}
+const wordCount = t => (t.trim().match(/\S+/g) || []).length;
+
+/* ---------------- UI helpers ---------------- */
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2600); }
+function layer(html, cls = 'scrim') { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; $('#layer').appendChild(d); hydrateIcons(d); return d; }
+function closeLayer(d) { d && d.remove(); }
+function confirmBox(title, msg, ok = 'Confirm', danger = false) {
+  return new Promise(res => {
+    const d = layer(`<div class="modal"><h3>${esc(title)}</h3><p>${msg}</p><div class="acts"><button class="btn ghost" data-r="0">Cancel</button><button class="btn ${danger ? 'danger' : 'primary'}" data-r="1">${esc(ok)}</button></div></div>`);
+    d.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b || e.target === d) { closeLayer(d); res(b ? b.dataset.r === '1' : false); } });
+  });
+}
+function formBox(title, desc, fields, okText = 'Save', onSubmit) {
+  const d = layer(`<form class="modal" autocomplete="off"><h3>${esc(title)}</h3>${desc ? `<p>${desc}</p>` : ''}${fields.map(f => `<div class="field"><label>${esc(f.label)}</label>${f.type === 'password' ? `<div class="pw-wrap"><input class="input" type="password" name="${f.name}" ${f.ph ? `placeholder="${esc(f.ph)}"` : ''} autocomplete="new-password"><button type="button" class="icon-btn" data-eye>${ico('eye')}</button></div>` : `<input class="input" type="${f.type || 'text'}" name="${f.name}" value="${esc(f.value || '')}" ${f.ph ? `placeholder="${esc(f.ph)}"` : ''}>`}</div>`).join('')}<div class="err" style="color:var(--danger);font-size:13px;min-height:18px"></div><div class="acts"><button type="button" class="btn ghost" data-x>Cancel</button><button class="btn primary" type="submit">${esc(okText)}</button></div></form>`);
+  const form = $('form', d);
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) closeLayer(d); const eye = e.target.closest('[data-eye]'); if (eye) { const i = eye.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; } });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); const vals = Object.fromEntries(new FormData(form)); const btn = $('[type=submit]', form); const err = $('.err', form);
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>'; err.textContent = '';
+    try { const r = await onSubmit(vals); if (r !== false) closeLayer(d); } catch (x) { err.textContent = x.message; form.classList.add('shake'); setTimeout(() => form.classList.remove('shake'), 400); }
+    btn.disabled = false; btn.textContent = okText;
+  });
+  setTimeout(() => { const i = $('input', form); i && i.focus(); }, 50);
+  return d;
+}
+function download(name, data, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+/* tooltip */
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]'); const tip = $('#tip');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.innerHTML = t.dataset.tip; tip.style.opacity = 1;
+  const w = tip.offsetWidth; tip.style.left = Math.min(innerWidth - w - 10, Math.max(10, e.clientX - w / 2)) + 'px'; tip.style.top = (e.clientY - tip.offsetHeight - 14) + 'px';
+});
+
+/* =====================================================================
+   GATE SCREENS
+   ===================================================================== */
+function gate(html, wide) {
+  $('#app').hidden = true; $('#editor').hidden = true; $('#layer').innerHTML = '';
+  const g = $('#gate'); g.hidden = false;
+  g.innerHTML = `<div class="gate-card ${wide ? 'wide' : ''}"><div class="mark">${ico('feather')}</div>${html}</div>`;
+  hydrateIcons(g);
+  $$('[data-eye]', g).forEach(b => b.onclick = () => { const i = b.previousElementSibling; i.type = i.type === 'password' ? 'text' : 'password'; });
+  return g;
+}
+const secureLine = `<div class="secure">${ico('shield')}End-to-end encrypted · AES-256-GCM · only you hold the key</div>`;
+const pwField = (name, ph, auto = 'current-password') => `<div class="pw-wrap"><input class="input" type="password" name="${name}" placeholder="${ph}" autocomplete="${auto}"><button type="button" class="icon-btn" data-eye>${ico('eye')}</button></div>`;
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+function showWelcome() {
+  const fileProto = location.protocol === 'file:';
+  const g = gate(`
+    <h1>Ink<em>well</em></h1>
+    <p class="sub">Your private diary. Written here, encrypted here, readable only by you.</p>
+    ${fileProto ? `<div class="note"><b>Heads-up:</b> Google sign-in does not work when the file is opened directly (file://). Serve it from <code>http://localhost</code> or your hosting, like your other apps. You can still use it on this device only.</div>` : ''}
+    <div class="field"><label>Google OAuth Client ID</label><input class="input" id="cid" placeholder="xxxx.apps.googleusercontent.com" value="${esc(drive.clientId())}"></div>
+    <button class="btn primary" style="width:100%;padding:14px" id="connect">${ico('cloud')}Connect Google Drive</button>
+    <div class="err" id="err"></div>
+    <details style="font-size:13px;color:var(--muted);margin-top:4px"><summary style="cursor:pointer">Setup tips</summary>
+      <ol class="steps" style="margin-top:12px">
+        <li>Use the same Google Cloud project/Client ID as your other apps.</li>
+        <li>In OAuth consent screen → Scopes, add <code>.../auth/drive.appdata</code>.</li>
+        <li>Add this page's origin (e.g. <code>${esc(location.origin)}</code>) under Authorized JavaScript origins.</li>
+        <li>Diary files live in Drive's hidden app folder — invisible in normal Drive browsing.</li>
+      </ol></details>
+    <div class="foot"><a id="localOnly">Use on this device only</a></div>
+    ${secureLine}`);
+  $('#connect', g).onclick = async () => {
+    const cid = $('#cid', g).value.trim(); const err = $('#err', g);
+    if (!cid) { err.textContent = 'Paste your Google OAuth Client ID first.'; return; }
+    prefs.clientId = cid; savePrefs();
+    if (!drive.ready()) { err.textContent = 'Google library is still loading — try again in a moment.'; return; }
+    const btn = $('#connect', g); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Waiting for Google…';
+    const ok = await drive.request('');
+    if (!ok) { btn.disabled = false; btn.innerHTML = ico('cloud') + 'Connect Google Drive'; err.textContent = 'Google sign-in was cancelled or blocked.'; return; }
+    btn.innerHTML = '<span class="spin"></span> Looking for your diary…';
+    try {
+      prefs.drive = true; savePrefs();
+      const f = await drive.find(VAULT_NAME);
+      if (f) {
+        const v = await (await drive.download(f.id)).json();
+        if (v.app !== 'inkwell') throw new Error('Unexpected file in Drive');
+        S.vault = v; await idb.set('vault', v); await idb.set('sync', { fileId: f.id, version: null, atts: {} });
+        showUnlock('Welcome back — your diary was found in Google Drive.');
+      } else showCreate();
+    } catch (e) { err.textContent = e.message; btn.disabled = false; btn.innerHTML = ico('cloud') + 'Connect Google Drive'; }
+  };
+  $('#localOnly', g).onclick = () => { prefs.drive = false; savePrefs(); showCreate(); };
+}
+
+function showCreate() {
+  const g = gate(`
+    <h1>Set your <em>key</em></h1>
+    <p class="sub">This password encrypts every word. It is never stored or sent anywhere.</p>
+    <form id="f">
+      <div class="field"><label>Password</label>${pwField('p1', 'At least 10 characters', 'new-password')}<div class="strength"><i id="sb"></i></div><small class="muted" id="sl" style="font-size:12px"></small></div>
+      <div class="field"><label>Confirm password</label>${pwField('p2', 'Type it again', 'new-password')}</div>
+      <div class="note">If you forget this password, only your <b>recovery key</b> (shown next) can open the diary. Nobody — not Google, not me — can recover it otherwise.</div>
+      <div class="err" id="err"></div>
+      <button class="btn primary" style="width:100%;padding:14px">Create my diary</button>
+    </form>${secureLine}`);
+  const f = $('#f', g);
+  f.p1.oninput = () => { const s = pwStrength(f.p1.value); const c = ['var(--danger)', 'var(--danger)', '#d9822b', 'var(--gold)', 'var(--ok)', 'var(--ok)'][s]; $('#sb').style.width = (s / 5 * 100) + '%'; $('#sb').style.background = c; $('#sl').textContent = ['', 'Weak', 'Fair', 'Good', 'Strong', 'Excellent'][s]; };
+  f.onsubmit = async e => {
+    e.preventDefault(); const err = $('#err', g);
+    if (f.p1.value.length < 10) { err.textContent = 'Use at least 10 characters.'; return shake(g.firstElementChild); }
+    if (f.p1.value !== f.p2.value) { err.textContent = 'Passwords do not match.'; return shake(g.firstElementChild); }
+    const btn = $('button.primary', f); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Forging your key…';
+    const raw = rand(32); const rk = genRecovery();
+    const vault = { app: 'inkwell', v: 1, kdf: null, wrap: { pw: null, rk: null }, keyUpdatedAt: 0, data: null, createdAt: Date.now(), updatedAt: Date.now() };
+    await wrapPassword(vault, raw, f.p1.value); await wrapRecovery(vault, raw, rk);
+    S.vault = vault; S.dek = await importDek(raw); raw.fill(0);
+    S.data = emptyData(); S.remoteDirty = true; await sealLocal();
+    showRecoveryKey(rk, () => enterApp());
+  };
+}
+
+function showRecoveryKey(rk, done, inModal) {
+  const html = `
+    <h1 style="font-size:32px">Your <em>recovery key</em></h1>
+    <p class="sub">Write it down or save it somewhere safe and offline. It's the only way back in if you forget your password.</p>
+    <div class="rk">${rk.split('-').join(' ')}</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn soft sm" id="cp">Copy</button><button class="btn soft sm" id="dl">${ico('download')}Save as .txt</button></div>
+    <label class="check"><input type="checkbox" id="ok"> I have stored my recovery key somewhere safe.</label>
+    <button class="btn primary" style="width:100%;padding:14px" id="go" disabled>Continue</button>`;
+  const root = inModal ? layer(`<div class="modal" style="width:min(500px,100%)">${html}</div>`) : gate(html, true);
+  $('#cp', root).onclick = () => { navigator.clipboard.writeText(rk).then(() => toast('Copied — paste it somewhere safe')); };
+  $('#dl', root).onclick = () => download('inkwell-recovery-key.txt', `Inkwell recovery key\nCreated: ${new Date().toLocaleString()}\n\n${rk}\n\nKeep this offline and private. Anyone with this key and your encrypted data can read your diary.`, 'text/plain');
+  $('#ok', root).onchange = e => { $('#go', root).disabled = !e.target.checked; };
+  $('#go', root).onclick = () => { if (inModal) closeLayer(root); done && done(); };
+}
+
+function showUnlock(msg) {
+  const now = new Date();
+  const g = gate(`
+    <h1>Ink<em>well</em></h1>
+    <div class="date-line">${now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+    ${msg ? `<div class="note" style="text-align:center">${esc(msg)}</div>` : ''}
+    <form id="f">${pwField('pw', 'Enter your password')}<div class="err" id="err"></div>
+      <button class="btn primary" style="width:100%;padding:14px">${ico('lock')}Unlock</button></form>
+    <div class="foot"><a id="forgot">Forgot password?</a><span class="muted">·</span><a id="reset">Not your diary?</a></div>
+    ${secureLine}`);
+  const f = $('#f', g); setTimeout(() => f.pw.focus(), 60);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (prefs.drive && !drive.valid() && drive.init()) drive.request(''); // needs the user gesture
+    const err = $('#err', g); const btn = $('button.primary', f); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Unlocking…';
+    try {
+      const raw = await unwrapWithPassword(S.vault, f.pw.value);
+      await openVault(raw);
+      enterApp();
+    } catch (x) {
+      console.warn(x); await new Promise(r => setTimeout(r, 600));
+      err.textContent = 'That password did not open the diary.'; shake(g.firstElementChild); f.pw.select();
+      btn.disabled = false; btn.innerHTML = ico('lock') + 'Unlock';
+    }
+  };
+  $('#forgot', g).onclick = showRecover;
+  $('#reset', g).onclick = async () => {
+    if (await confirmBox('Remove from this device?', 'This clears the encrypted copy stored in this browser. Your diary in Google Drive is <b>not</b> touched.', 'Remove', true)) { await wipeDevice(); }
+  };
+}
+async function openVault(raw) {
+  S.dek = await importDek(raw); raw.fill(0);
+  S.data = S.vault.data ? JSON.parse(td.decode(await open_(S.dek, S.vault.data))) : emptyData();
+  S.data.entries = S.data.entries || {}; S.data.deleted = S.data.deleted || {};
+}
+function showRecover() {
+  const g = gate(`
+    <h1 style="font-size:32px">Use your <em>recovery key</em></h1>
+    <p class="sub">Enter the recovery key you saved, then choose a new password.</p>
+    <form id="f"><div class="field"><label>Recovery key</label><input class="input" name="rk" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" style="font-family:ui-monospace,monospace;letter-spacing:.06em"></div>
+      <div class="field"><label>New password</label>${pwField('p1', 'At least 10 characters', 'new-password')}</div>
+      <div class="field"><label>Confirm</label>${pwField('p2', 'Type it again', 'new-password')}</div>
+      <div class="err" id="err"></div><button class="btn primary" style="width:100%;padding:14px">Reset password &amp; unlock</button></form>
+    <div class="foot"><a id="back">Back</a></div>`);
+  const f = $('#f', g);
+  $('#back', g).onclick = () => showUnlock();
+  f.onsubmit = async e => {
+    e.preventDefault(); const err = $('#err', g);
+    if (f.p1.value.length < 10) return err.textContent = 'Use at least 10 characters.';
+    if (f.p1.value !== f.p2.value) return err.textContent = 'Passwords do not match.';
+    if (prefs.drive && !drive.valid() && drive.init()) drive.request('');
+    const btn = $('button.primary', f); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+    try {
+      const raw = await unwrapWithRecovery(S.vault, f.rk.value);
+      await wrapPassword(S.vault, raw, f.p1.value);
+      await openVault(raw); S.remoteDirty = true; await sealLocal();
+      toast('Password reset. Welcome back.'); enterApp();
+    } catch { err.textContent = 'That recovery key is not valid for this diary.'; shake(g.firstElementChild); btn.disabled = false; btn.textContent = 'Reset password & unlock'; }
+  };
+}
+async function wipeDevice() { await idb.clear(); localStorage.removeItem(PREF_KEY); sessionStorage.clear(); location.reload(); }
+
+/* =====================================================================
+   APP SHELL
+   ===================================================================== */
+function enterApp() {
+  $('#gate').hidden = true; $('#gate').innerHTML = '';
+  $('#app').hidden = false;
+  S.lastActivity = Date.now();
+  go(S.view === 'more' ? 'settings' : S.view);
+  if (prefs.drive) syncNow(); else setSync('local');
+}
+async function lock() {
+  if (!S.dek) return;
+  if (S.editing) closeEditor(true);
+  if (S.localPending) await sealLocal();
+  S.dek = null; S.data = null; S.editing = null;
+  for (const u of S.photoUrls.values()) URL.revokeObjectURL(u);
+  S.photoUrls.clear();
+  $('#main').innerHTML = ''; $('#layer').innerHTML = ''; $('#printArea').innerHTML = '';
+  showUnlock();
+}
+function go(view) {
+  if (view === 'more') view = 'settings';
+  S.view = view;
+  $$('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view || (view === 'settings' || view === 'memories') && b.dataset.view === 'more' && innerWidth < 900));
+  render(); $('#main').scrollTop = 0;
+}
+function render() {
+  if (!S.data) return;
+  const m = $('#main');
+  const v = { journal: viewJournal, calendar: viewCalendar, insights: viewInsights, memories: viewMemories, settings: viewSettings }[S.view] || viewJournal;
+  m.innerHTML = `<div class="view">${v()}</div>`;
+  hydrateIcons(m); loadPhotos(m); bindView(m); renderStreak();
+}
+function renderStreak() {
+  const st = streaks();
+  $('#streakMini').innerHTML = `<b>${st.current}</b> <span class="muted">day${st.current === 1 ? '' : 's'}</span><small>${st.current ? 'writing streak — keep it alive' : 'Start a streak today'} · best ${st.best}</small>`;
+}
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-view]'); if (v && !v.closest('#main')) { if (v.dataset.view === 'more') return openMore(); return go(v.dataset.view); }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'new') openEditor();
+  else if (act === 'lock') lock();
+  else if (act === 'sync') { if (S.sync === 'reconnect' || !drive.valid()) { if (prefs.drive) drive.request(''); else go('settings'); } else syncNow(true); }
+});
+function openMore() {
+  const d = layer(`<div class="modal" style="padding:18px"><div class="nav">
+    <button data-v="memories">${ico('history')}Memories</button><button data-v="settings">${ico('sliders')}Settings</button>
+    <button data-v="lock">${ico('lock')}Lock diary</button></div></div>`);
+  d.onclick = e => { const b = e.target.closest('[data-v]'); closeLayer(d); if (b) { if (b.dataset.v === 'lock') lock(); else go(b.dataset.v); } };
+}
+
+/* ---------------- stats helpers ---------------- */
+function streaks() {
+  const days = new Set(Object.values(S.data.entries).map(e => e.date));
+  let cur = 0; const d = new Date(); if (!days.has(ds(d))) d.setDate(d.getDate() - 1);
+  while (days.has(ds(d))) { cur++; d.setDate(d.getDate() - 1); }
+  let best = 0, run = 0, prev = null;
+  for (const s of [...days].sort()) { const t = pd(s); run = prev && Math.round((t - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; }
+  return { current: cur, best, days: days.size };
+}
+function byDate() { const m = {}; for (const e of Object.values(S.data.entries)) (m[e.date] = m[e.date] || []).push(e); return m; }
+const avgMood = list => { const v = list.map(e => e.mood).filter(Boolean); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const moodEmoji = v => v ? MOODS[Math.round(v)].e : '';
+function allTags() { const c = {}; for (const e of Object.values(S.data.entries)) (e.tags || []).forEach(t => c[t] = (c[t] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]); }
+
+/* ---------------- entry card ---------------- */
+function snippet(e, q) {
+  const text = e.text || '';
+  if (!q) return esc(text.slice(0, 260));
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  const s = i < 0 ? text.slice(0, 260) : (i > 60 ? '…' : '') + text.slice(Math.max(0, i - 60), i + 200);
+  return hl(s, q);
+}
+const hl = (s, q) => q ? esc(s).replace(new RegExp('(' + esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>') : esc(s);
+function entryCard(e, q = '') {
+  const d = pd(e.date); const ph = (e.photos || [])[0];
+  return `<article class="card entry-card" data-open="${e.id}">
+    <div class="date-col"><div class="dn">${d.getDate()}</div><div class="dw">${WD[d.getDay()]}</div></div>
+    <div><div class="meta">${e.time ? `<span>${fmtTime(e.time)}</span>` : ''}${e.weather ? `<span>${e.weather}</span>` : ''}${e.location ? `<span class="row" style="gap:3px">${ico('pin')}${esc(e.location)}</span>` : ''}${e.fav ? `<svg class="ico fav-star" viewBox="0 0 24 24"><path d="${ICONS.star}"/></svg>` : ''}</div>
+      <h3>${e.title ? hl(e.title, q) : '<span class="muted" style="font-style:italic">Untitled</span>'}</h3>
+      <p class="ex">${snippet(e, q)}</p>
+      ${(e.tags || []).length ? `<div class="chips">${e.tags.map(t => `<span class="chip tag">${esc(t)}</span>`).join('')}</div>` : ''}</div>
+    <div class="side-col">${e.mood ? `<span class="mood-big" title="${MOODS[e.mood].n}">${MOODS[e.mood].e}</span>` : ''}${ph ? `<img class="thumb" data-att="${ph.id}" alt="">` : ''}</div>
+  </article>`;
+}
+
+/* ---------------- JOURNAL ---------------- */
+function greeting() { const h = new Date().getHours(); return h < 5 ? 'Still awake?' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : h < 21 ? 'Good evening' : 'Good night'; }
+function filtered() {
+  const f = S.filters, q = f.q.trim().toLowerCase();
+  return entries().filter(e => (!q || (e.title + ' ' + e.text + ' ' + (e.tags || []).join(' ') + ' ' + (e.location || '') + ' ' + (e.gratitude || []).join(' ')).toLowerCase().includes(q)) && (!f.mood || e.mood === +f.mood) && (!f.tag || (e.tags || []).includes(f.tag)) && (!f.fav || e.fav));
+}
+function viewJournal() {
+  const all = entries(); const list = filtered(); const f = S.filters; const today = todayStr();
+  const wroteToday = all.some(e => e.date === today);
+  const prompt = PROMPTS[(new Date().getDate() + new Date().getMonth() * 31) % PROMPTS.length];
+  let html = `<div class="page-head"><div><div class="eyebrow">${fmtLong(today)}</div><h1>${greeting()}<em>.</em></h1></div></div>
+  <div class="card today-card"><div style="flex:1;position:relative;z-index:1"><div class="lbl">${wroteToday ? 'You wrote today' : "Today's prompt"}</div>
+    <div class="q">${wroteToday ? 'Anything else on your mind? Add another moment.' : esc(prompt)}</div>
+    <div class="muted" style="font-size:13px">${all.length} entries · ${streaks().current}-day streak</div></div>
+    <button class="btn primary" data-act="new">${ico('pen')}${wroteToday ? 'Add entry' : 'Write today'}</button></div>`;
+  if (!all.length) return html + `<div class="empty"><div class="big">Your first page is waiting.</div>Everything you write is encrypted before it leaves this screen.</div>`;
+  const tags = allTags();
+  html += `<div class="toolbar-row"><div class="search">${ico('search')}<input class="input" id="q" placeholder="Search your memories…" value="${esc(f.q)}"></div>
+    <select class="input filter-sel" id="fm"><option value="">All moods</option>${MOODS.slice(1).map((m, i) => `<option value="${i + 1}" ${+f.mood === i + 1 ? 'selected' : ''}>${m.e} ${m.n}</option>`).join('')}</select>
+    ${tags.length ? `<select class="input filter-sel" id="ft"><option value="">All tags</option>${tags.map(([t]) => `<option ${f.tag === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''}
+    <button class="toggle-chip ${f.fav ? 'on' : ''}" id="ff">${ico('star')}Favourites</button></div><div id="feed">${feedHtml(list)}</div>`;
+  return html;
+}
+function feedHtml(list) {
+  if (!list.length) return `<div class="empty"><div class="big">Nothing matches.</div>Try a different word or clear the filters.</div>`;
+  let out = '', cur = '';
+  for (const e of list) {
+    const k = e.date.slice(0, 7);
+    if (k !== cur) { if (cur) out += '</div>'; cur = k; const n = list.filter(x => x.date.startsWith(k)).length; out += `<div class="month-h"><h2>${MONTHS[+k.slice(5) - 1]} <span class="serif" style="font-style:italic;color:var(--accent);font-size:26px">${k.slice(0, 4)}</span></h2><span>${n} ${n === 1 ? 'entry' : 'entries'}</span></div><div class="feed">`; }
+    out += entryCard(e, S.filters.q.trim());
+  }
+  return out + '</div>';
+}
+function refreshFeed() { const f = $('#feed'); if (!f) return; f.innerHTML = feedHtml(filtered()); hydrateIcons(f); loadPhotos(f); }
+
+/* ---------------- CALENDAR ---------------- */
+function viewCalendar() {
+  if (!S.cal) { const d = new Date(); S.cal = { y: d.getFullYear(), m: d.getMonth() }; }
+  const { y, m } = S.cal; const map = byDate(); const first = new Date(y, m, 1); const startOff = (first.getDay() + 6) % 7;
+  const start = new Date(y, m, 1 - startOff); const today = todayStr();
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i); const k = ds(d); const list = map[k] || []; const mv = avgMood(list);
+    cells += `<button class="day ${d.getMonth() !== m ? 'out' : ''} ${list.length ? 'has' : ''} ${k === today ? 'today' : ''} ${S.calSel === k ? 'sel' : ''}" data-day="${k}" ${list.length ? `data-tip="${fmtShort(k)} · ${list.length} ${list.length > 1 ? 'entries' : 'entry'}${mv ? ' · ' + MOODS[Math.round(mv)].n : ''}"` : ''}>
+      ${list.length > 1 ? `<span class="n">${list.length}</span>` : ''}<span>${d.getDate()}</span><span class="em">${mv ? moodEmoji(mv) : list.length ? '✎' : ''}</span></button>`;
+  }
+  const monthEntries = Object.values(S.data.entries).filter(e => e.date.startsWith(`${y}-${pad(m + 1)}`));
+  const sel = S.calSel || today; const selList = (map[sel] || []).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+  return `<div class="page-head"><div><div class="eyebrow">${monthEntries.length} entries this month</div><h1>Calendar<em>.</em></h1></div></div>
+  <div class="cal-wrap"><div class="card cal"><div class="cal-head"><h2>${MONTHS[m]} <span style="font-style:italic;color:var(--accent)">${y}</span></h2>
+    <button class="icon-btn" data-cal="-1">${ico('left')}</button><button class="btn ghost sm" data-cal="0">Today</button><button class="icon-btn" data-cal="1">${ico('right')}</button></div>
+    <div class="cal-grid">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<div class="wd">${w}</div>`).join('')}${cells}</div></div>
+  <div class="card day-panel"><div class="eyebrow muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">${pd(sel).toLocaleDateString(undefined, { weekday: 'long' })}</div>
+    <h3>${pd(sel).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</h3>
+    ${selList.length ? selList.map(e => `<div class="mini-entry" data-open="${e.id}"><div class="meta">${e.time ? fmtTime(e.time) : ''} ${e.mood ? MOODS[e.mood].e : ''} ${e.weather || ''}</div><b>${esc(e.title || 'Untitled')}</b><div class="muted" style="font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc((e.text || '').slice(0, 140))}</div></div>`).join('') : `<p class="muted" style="font-size:14px">No entries on this day.</p>`}
+    <button class="btn primary" style="width:100%;margin-top:16px" data-newfor="${sel}">${ico('pen')}Write for this day</button></div></div>`;
+}
+
+/* ---------------- MEMORIES ---------------- */
+function viewMemories() {
+  const all = entries(); const t = new Date(); const md = ds(t).slice(5);
+  const onThisDay = all.filter(e => e.date.slice(5) === md && e.date.slice(0, 4) !== String(t.getFullYear()));
+  const back = n => { const d = new Date(); d.setDate(d.getDate() - n); return ds(d); };
+  const mAgo = (() => { const d = new Date(); d.setMonth(d.getMonth() - 1); return ds(d); })();
+  const weekAgo = all.filter(e => e.date === back(7)); const monthAgo = all.filter(e => e.date === mAgo);
+  const favs = all.filter(e => e.fav);
+  const sec = (title, sub, list, emptyMsg) => `<div class="section-t">${title} <small>${sub}</small></div>${list.length ? `<div class="feed">${list.map(e => entryCard(e)).join('')}</div>` : `<p class="muted">${emptyMsg}</p>`}`;
+  return `<div class="page-head"><div><div class="eyebrow">Look back</div><h1>Memories<em>.</em></h1></div></div>
+  <div class="card mem-hero"><div class="muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">Rediscover</div>
+    <div class="big">“The life you've written is worth rereading.”</div>
+    <button class="btn primary" id="randomMem" ${all.length ? '' : 'disabled'} style="margin-top:8px">${ico('shuffle')}Open a random memory</button></div>
+  ${sec('On this day', 'in past years', onThisDay, 'Nothing from this date in earlier years — yet. Come back next year.')}
+  ${sec('One week ago', fmtShort(back(7)), weekAgo, 'No entry from a week ago.')}
+  ${sec('One month ago', fmtShort(mAgo), monthAgo, 'No entry from a month ago.')}
+  ${sec('Favourites', favs.length + ' starred', favs, 'Star an entry to keep it here.')}`;
+}
+
+/* ---------------- INSIGHTS ---------------- */
+function viewInsights() {
+  const all = Object.values(S.data.entries);
+  if (!all.length) return `<div class="page-head"><div><div class="eyebrow">Patterns</div><h1>Insights<em>.</em></h1></div></div><div class="empty"><div class="big">Write a few days first.</div>Your patterns will appear here.</div>`;
+  const r = S.range; const cutoff = r ? ds(new Date(Date.now() - (r - 1) * 864e5)) : '0000';
+  const list = all.filter(e => e.date >= cutoff);
+  const words = list.reduce((a, e) => a + wordCount(e.text || ''), 0);
+  const st = streaks(); const am = avgMood(list);
+  const photos = list.reduce((a, e) => a + (e.photos || []).length, 0);
+  const days = new Set(list.map(e => e.date)).size;
+  return `<div class="page-head"><div><div class="eyebrow">Patterns in your life</div><h1>Insights<em>.</em></h1></div><span class="spacer"></span>
+    <div class="seg" id="range">${[[30, '30 days'], [90, '90 days'], [365, 'Year'], [0, 'All']].map(([v, l]) => `<button data-r="${v}" class="${r === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+  <div class="stats">
+    <div class="card stat"><div class="v">${list.length}</div><div class="l">Entries</div></div>
+    <div class="card stat"><div class="v">${words.toLocaleString()}</div><div class="l">Words written</div></div>
+    <div class="card stat"><div class="v">${days}</div><div class="l">Days written</div></div>
+    <div class="card stat"><div class="v">${st.current}<span style="font-size:18px" class="muted"> / ${st.best}</span></div><div class="l">Streak / best</div></div>
+    <div class="card stat"><div class="v">${am ? moodEmoji(am) + ' ' + am.toFixed(1) : '—'}</div><div class="l">Average mood</div></div>
+    <div class="card stat"><div class="v">${photos}</div><div class="l">Photos</div></div>
+  </div>
+  <div class="card panel"><h3>Writing over the last year</h3><p class="desc">Each square is a day — darker means more entries.</p><div class="heat-scroll chart">${heatmap()}</div>
+    <div class="legend-scale">Less ${[0, 1, 2, 3].map(l => `<i style="background:${heatColor(l)}"></i>`).join('')} More</div></div>
+  <div class="card panel"><h3>Mood over time</h3><p class="desc">Daily average mood${r ? ` for the last ${r} days` : ''}, with a 7-day rolling line.</p><div class="chart">${moodChart(list, r)}</div></div>
+  <div class="grid2">
+    <div class="card panel"><h3>Mood by weekday</h3><p class="desc">Which days feel best?</p>${weekdayBars(list)}</div>
+    <div class="card panel"><h3>How you've felt</h3><p class="desc">Entries per mood.</p>${moodDist(list)}</div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card panel"><h3>Life themes</h3><p class="desc">Your most used tags.</p>${topTags(list)}</div>
+    <div class="card panel"><h3>When you write</h3><p class="desc">Entries by time of day.</p>${timeOfDay(list)}</div>
+  </div>`;
+}
+const heatColor = l => l === 0 ? 'var(--surface2)' : `color-mix(in srgb, var(--accent) ${[0, 35, 65, 100][l]}%, var(--surface2))`;
+function heatmap() {
+  const map = byDate(); const cell = 12, gap = 3; const end = new Date(); const start = new Date(); start.setDate(end.getDate() - 364 - ((end.getDay() + 6) % 7));
+  let rects = '', months = '', x = 0, lastM = -1, col = 0;
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const row = (d.getDay() + 6) % 7; if (row === 0 && d > start) col++;
+    const k = ds(d); const list = map[k] || []; const l = Math.min(3, list.length); const mv = avgMood(list);
+    x = col * (cell + gap);
+    if (d.getDate() <= 7 && row === 0 && d.getMonth() !== lastM) { lastM = d.getMonth(); months += `<text x="${x + 28}" y="10">${MONTHS[lastM].slice(0, 3)}</text>`; }
+    rects += `<rect x="${x + 28}" y="${row * (cell + gap) + 18}" width="${cell}" height="${cell}" rx="3" fill="${heatColor(l)}" data-tip="${fmtShort(k)} · ${list.length ? list.length + (list.length > 1 ? ' entries' : ' entry') + (mv ? ' · ' + moodEmoji(mv) : '') : 'no entry'}"/>`;
+  }
+  const w = x + cell + 30, h = 7 * (cell + gap) + 18;
+  const labels = ['Mon', 'Wed', 'Fri'].map((t, i) => `<text x="0" y="${(i * 2) * (cell + gap) + 18 + 10}">${t}</text>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" style="min-width:${w}px;max-width:${w}px">${months}${labels}${rects}</svg>`;
+}
+function moodChart(list, r) {
+  const span = r || Math.max(30, Math.ceil((Date.now() - pd(list.map(e => e.date).sort()[0] || todayStr())) / 864e5) + 1);
+  const W = 760, H = 220, L = 34, R = 10, T = 12, B = 26; const map = {};
+  list.forEach(e => { if (e.mood) (map[e.date] = map[e.date] || []).push(e.mood); });
+  const days = []; for (let i = span - 1; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push(ds(d)); }
+  const X = i => L + (W - L - R) * (days.length === 1 ? .5 : i / (days.length - 1)); const Y = v => T + (H - T - B) * (1 - (v - 1) / 4);
+  let grid = ''; for (let v = 1; v <= 5; v++) grid += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1" ${v > 1 ? 'stroke-dasharray="2 4"' : ''}/><text x="0" y="${Y(v) + 5}" style="font-size:14px">${MOODS[v].e}</text>`;
+  const pts = []; days.forEach((k, i) => { if (map[k]) { const a = map[k].reduce((x, y) => x + y, 0) / map[k].length; pts.push({ i, k, a }); } });
+  if (!pts.length) return `<p class="muted">Add moods to your entries to see this chart.</p>`;
+  const roll = []; days.forEach((k, i) => { const w = []; for (let j = Math.max(0, i - 6); j <= i; j++) if (map[days[j]]) w.push(...map[days[j]]); if (w.length) roll.push([X(i), Y(w.reduce((a, b) => a + b, 0) / w.length)]); });
+  const path = roll.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const xl = []; const step = Math.max(1, Math.floor(days.length / 6)); for (let i = 0; i < days.length; i += step) xl.push(`<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${pd(days[i]).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</text>`);
+  const dots = pts.map(p => `<circle cx="${X(p.i)}" cy="${Y(p.a)}" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/><rect x="${X(p.i) - 8}" y="${T}" width="16" height="${H - T - B}" fill="transparent" data-tip="${fmtShort(p.k)} · ${moodEmoji(p.a)} ${p.a.toFixed(1)}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}">${grid}${xl.join('')}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>${dots}</svg>`;
+}
+function hbars(rows, max, fmt = v => v) { return rows.map(([label, v, tip]) => `<div class="hbar" data-tip="${esc(tip || label + ': ' + fmt(v))}"><span>${label}</span><div class="track"><div class="fill" style="width:${max ? v / max * 100 : 0}%"></div></div><span class="val">${v ? fmt(v) : '—'}</span></div>`).join(''); }
+function weekdayBars(list) {
+  const order = [1, 2, 3, 4, 5, 6, 0]; const rows = order.map(w => { const m = list.filter(e => e.mood && pd(e.date).getDay() === w).map(e => e.mood); const a = m.length ? m.reduce((x, y) => x + y, 0) / m.length : 0; return [WD[w] + (a ? ' ' + moodEmoji(a) : ''), a, `${WD[w]}: avg ${a ? a.toFixed(2) : '—'} from ${m.length} entries`]; });
+  return hbars(rows, 5, v => v.toFixed(1));
+}
+function moodDist(list) { const rows = [5, 4, 3, 2, 1].map(v => [MOODS[v].e + ' ' + MOODS[v].n, list.filter(e => e.mood === v).length]); return hbars(rows, Math.max(...rows.map(r => r[1]))); }
+function topTags(list) { const c = {}; list.forEach(e => (e.tags || []).forEach(t => c[t] = (c[t] || 0) + 1)); const rows = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t, n]) => ['#' + t, n]); return rows.length ? hbars(rows, rows[0][1]) : '<p class="muted">Tag your entries to see your life themes.</p>'; }
+function timeOfDay(list) { const b = [['🌅 Morning', 5, 12], ['☀️ Afternoon', 12, 17], ['🌇 Evening', 17, 21], ['🌙 Night', 21, 29]]; const rows = b.map(([l, a, z]) => [l, list.filter(e => { if (!e.time) return false; let h = +e.time.slice(0, 2); if (h < 5) h += 24; return h >= a && h < z; }).length]); return hbars(rows, Math.max(...rows.map(r => r[1]))); }
+
+/* ---------------- SETTINGS ---------------- */
+function viewSettings() {
+  const themes = [['paper', '#f4eee3', '#b0532c', 'Paper'], ['midnight', '#0e1117', '#e3a857', 'Midnight'], ['dusk', '#f3eef3', '#7b3f8c', 'Dusk'], ['forest', '#0f1512', '#8fc79a', 'Forest']];
+  const st = S.sync; const connected = prefs.drive && drive.valid();
+  return `<div class="page-head"><div><div class="eyebrow">Make it yours</div><h1>Settings<em>.</em></h1></div></div>
+  <div class="card set-sec"><h3>${ico('palette')}Appearance</h3><p>Choose the mood of your diary.</p>
+    <div class="set-row"><div class="t"><b>Theme</b><span>${themes.find(t => t[0] === prefs.theme)[3]}</span></div><div class="swatches">${themes.map(([k, bg, ac, n]) => `<button class="sw ${prefs.theme === k ? 'on' : ''}" data-theme-set="${k}" style="background:${bg}" title="${n}"><i style="background:${ac}"></i></button>`).join('')}</div></div>
+    <div class="set-row"><div class="t"><b>Writing font</b><span>Used for your entries</span></div><select class="input" style="width:auto" id="fontSel"><option value="serif" ${prefs.font === 'serif' ? 'selected' : ''}>Newsreader (serif)</option><option value="sans" ${prefs.font === 'sans' ? 'selected' : ''}>Jakarta (sans)</option><option value="hand" ${prefs.font === 'hand' ? 'selected' : ''}>Caveat (handwritten)</option></select></div>
+    <div class="set-row"><div class="t"><b>Text size</b><span>${prefs.size}px</span></div><input type="range" min="15" max="24" value="${prefs.size}" id="sizeSel" style="accent-color:var(--accent)"></div></div>
+  <div class="card set-sec"><h3>${ico('shield')}Security</h3><p>Your diary is encrypted with AES-256-GCM. The key is derived from your password with PBKDF2 (600,000 rounds) and lives only in memory while unlocked.</p>
+    <div class="set-row"><div class="t"><b>Auto-lock</b><span>Lock after inactivity or when away</span></div><select class="input" style="width:auto" id="lockSel">${[[1, '1 minute'], [3, '3 minutes'], [5, '5 minutes'], [10, '10 minutes'], [30, '30 minutes'], [0, 'Never']].map(([v, l]) => `<option value="${v}" ${prefs.autoLock === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="set-row"><div class="t"><b>Privacy blur</b><span>Blur the diary when you switch apps or tabs</span></div><button class="switch ${prefs.blur ? 'on' : ''}" id="blurSw"></button></div>
+    <div class="set-row"><div class="t"><b>Change password</b><span>Re-wraps your key; entries stay as they are</span></div><button class="btn ghost sm" id="chPw">${ico('key')}Change</button></div>
+    <div class="set-row"><div class="t"><b>New recovery key</b><span>Replaces your old recovery key</span></div><button class="btn ghost sm" id="newRk">Generate</button></div></div>
+  <div class="card set-sec"><h3>${ico('cloud')}Google Drive sync</h3><p>Only encrypted data is uploaded, to Drive's hidden app folder.</p>
+    <div class="set-row"><div class="t"><b>${prefs.drive ? (connected ? 'Connected' : 'Not connected right now') : 'Device-only mode'}</b><span>${S.lastSync ? 'Last synced ' + ago(S.lastSync) : prefs.drive ? 'Waiting to sync' : 'Your diary is stored only in this browser'}</span></div>
+      ${prefs.drive ? `<button class="btn ghost sm" id="syncBtn">${ico('refresh')}Sync now</button><button class="btn ghost sm" id="discBtn">Disconnect</button>` : `<button class="btn primary sm" id="connBtn">${ico('cloud')}Connect</button>`}</div>
+    <div class="set-row"><div class="t"><b>OAuth Client ID</b><span style="word-break:break-all">${esc(drive.clientId() || 'Not set')}</span></div><button class="btn ghost sm" id="cidBtn">Edit</button></div></div>
+  <div class="card set-sec"><h3>${ico('database')}Your data</h3><p>${Object.keys(S.data.entries).length} entries.</p>
+    <div class="set-row"><div class="t"><b>Encrypted backup</b><span>A .inkwell file — opens only with your password</span></div><button class="btn ghost sm" id="bkBtn">${ico('download')}Download</button></div>
+    <div class="set-row"><div class="t"><b>Restore / merge backup</b><span>Import an .inkwell backup file</span></div><button class="btn ghost sm" id="imBtn">${ico('upload')}Import</button><input type="file" id="imFile" accept=".inkwell,.json" hidden></div>
+    <div class="set-row"><div class="t"><b>Print or save as PDF</b><span>Choose a date range</span></div><button class="btn ghost sm" id="prBtn">${ico('printer')}Print</button></div>
+    <div class="set-row"><div class="t"><b>Readable export</b><span>Unencrypted Markdown — handle with care</span></div><button class="btn ghost sm" id="mdBtn">${ico('download')}Export</button></div></div>
+  <div class="card set-sec" style="border-color:color-mix(in srgb,var(--danger) 40%,var(--line))"><h3 style="color:var(--danger)">Danger zone</h3><p>These cannot be undone.</p>
+    <div class="set-row"><div class="t"><b>Remove from this device</b><span>Clears the local encrypted copy. Drive is untouched.</span></div><button class="btn ghost sm" id="wipeDev">Remove</button></div>
+    ${prefs.drive ? `<div class="set-row"><div class="t"><b>Delete diary everywhere</b><span>Deletes the vault and photos from Google Drive and this device</span></div><button class="btn danger sm" id="wipeAll">Delete</button></div>` : ''}</div>
+  <p class="muted" style="text-align:center;font-size:12px">Inkwell · shortcuts: <code>Ctrl/⌘ + N</code> new entry · <code>Ctrl/⌘ + L</code> lock · <code>Esc</code> close</p>`;
+}
+
+/* ---------------- view bindings ---------------- */
+function bindView(m) {
+  m.onclick = e => {
+    const o = e.target.closest('[data-open]'); if (o) return openReader(o.dataset.open);
+    const c = e.target.closest('[data-cal]'); if (c) { const v = +c.dataset.cal; if (!v) { const d = new Date(); S.cal = { y: d.getFullYear(), m: d.getMonth() }; S.calSel = todayStr(); } else { const d = new Date(S.cal.y, S.cal.m + v, 1); S.cal = { y: d.getFullYear(), m: d.getMonth() }; } return render(); }
+    const day = e.target.closest('[data-day]'); if (day) { S.calSel = day.dataset.day; const d = pd(S.calSel); if (d.getMonth() !== S.cal.m) S.cal = { y: d.getFullYear(), m: d.getMonth() }; return render(); }
+    const nf = e.target.closest('[data-newfor]'); if (nf) return openEditor(null, nf.dataset.newfor);
+    const r = e.target.closest('[data-r]'); if (r && r.closest('#range')) { S.range = +r.dataset.r; return render(); }
+    const th = e.target.closest('[data-theme-set]'); if (th) { prefs.theme = th.dataset.themeSet; savePrefs(); applyPrefs(); return render(); }
+  };
+  if (S.view === 'journal') {
+    const q = $('#q', m); if (q) q.oninput = debounce(() => { S.filters.q = q.value; refreshFeed(); }, 180);
+    const fm = $('#fm', m); if (fm) fm.onchange = () => { S.filters.mood = fm.value; refreshFeed(); };
+    const ft = $('#ft', m); if (ft) ft.onchange = () => { S.filters.tag = ft.value; refreshFeed(); };
+    const ff = $('#ff', m); if (ff) ff.onclick = () => { S.filters.fav = !S.filters.fav; ff.classList.toggle('on'); refreshFeed(); };
+  }
+  if (S.view === 'memories') { const b = $('#randomMem', m); if (b) b.onclick = () => { const a = entries(); openReader(a[Math.floor(Math.random() * a.length)].id); }; }
+  if (S.view === 'settings') bindSettings(m);
+}
+function bindSettings(m) {
+  $('#fontSel', m).onchange = e => { prefs.font = e.target.value; savePrefs(); applyPrefs(); };
+  $('#sizeSel', m).oninput = e => { prefs.size = +e.target.value; savePrefs(); applyPrefs(); e.target.closest('.set-row').querySelector('.t span').textContent = prefs.size + 'px'; };
+  $('#lockSel', m).onchange = e => { prefs.autoLock = +e.target.value; savePrefs(); toast('Auto-lock updated'); };
+  $('#blurSw', m).onclick = e => { prefs.blur = !prefs.blur; savePrefs(); e.currentTarget.classList.toggle('on', prefs.blur); };
+  $('#chPw', m).onclick = () => formBox('Change password', 'Your entries stay encrypted with the same key; only the lock changes.', [{ name: 'cur', label: 'Current password', type: 'password' }, { name: 'p1', label: 'New password', type: 'password', ph: 'At least 10 characters' }, { name: 'p2', label: 'Confirm new password', type: 'password' }], 'Change password', async v => {
+    if (v.p1.length < 10) throw new Error('Use at least 10 characters.');
+    if (v.p1 !== v.p2) throw new Error('New passwords do not match.');
+    let raw; try { raw = await unwrapWithPassword(S.vault, v.cur); } catch { throw new Error('Current password is wrong.'); }
+    await wrapPassword(S.vault, raw, v.p1); raw.fill(0); markDirty(); toast('Password changed');
+  });
+  $('#newRk', m).onclick = () => formBox('New recovery key', 'Confirm your password. Your old recovery key will stop working.', [{ name: 'cur', label: 'Password', type: 'password' }], 'Generate', async v => {
+    let raw; try { raw = await unwrapWithPassword(S.vault, v.cur); } catch { throw new Error('Password is wrong.'); }
+    const rk = genRecovery(); await wrapRecovery(S.vault, raw, rk); raw.fill(0); markDirty();
+    setTimeout(() => showRecoveryKey(rk, null, true), 50);
+  });
+  const conn = $('#connBtn', m); if (conn) conn.onclick = async () => { if (!drive.clientId()) return editCid(); if (!drive.ready()) return toast('Google library not loaded yet'); const ok = await drive.request(''); if (ok) { prefs.drive = true; savePrefs(); S.remoteDirty = true; await syncNow(true); render(); } else toast('Google sign-in cancelled'); };
+  const sb = $('#syncBtn', m); if (sb) sb.onclick = async () => { if (!drive.valid()) { await drive.request(''); } else await syncNow(true); render(); };
+  const db = $('#discBtn', m); if (db) db.onclick = async () => { if (await confirmBox('Disconnect Google Drive?', 'This device will stop syncing. Your encrypted copy in Drive stays where it is.', 'Disconnect')) { drive.forget(); prefs.drive = false; savePrefs(); await idb.del('sync'); setSync('local'); render(); } };
+  $('#cidBtn', m).onclick = editCid;
+  $('#bkBtn', m).onclick = exportBackup;
+  $('#imBtn', m).onclick = () => $('#imFile', m).click();
+  $('#imFile', m).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importBackup(f); };
+  $('#prBtn', m).onclick = printDialog;
+  $('#mdBtn', m).onclick = exportMarkdown;
+  $('#wipeDev', m).onclick = async () => { if (await confirmBox('Remove from this device?', 'The encrypted copy in this browser will be erased.' + (prefs.drive ? ' Your diary remains in Google Drive.' : ' <b>You are in device-only mode — download a backup first or everything is lost.</b>'), 'Remove', true)) wipeDevice(); };
+  const wa = $('#wipeAll', m); if (wa) wa.onclick = () => formBox('Delete diary everywhere', 'Type <b>DELETE</b> to permanently erase your diary from Google Drive and this device.', [{ name: 'c', label: 'Confirmation', ph: 'DELETE' }], 'Delete forever', async v => {
+    if (v.c !== 'DELETE') throw new Error('Type DELETE to confirm.');
+    if (!drive.valid()) throw new Error('Reconnect Google Drive first (tap the sync pill).');
+    for (const f of await drive.listAll()) await drive.remove(f.id);
+    await wipeDevice();
+  });
+}
+function editCid() { formBox('Google OAuth Client ID', 'From Google Cloud Console → Credentials. Add this page\'s origin under Authorized JavaScript origins.', [{ name: 'cid', label: 'Client ID', value: drive.clientId(), ph: 'xxxx.apps.googleusercontent.com' }], 'Save', async v => { prefs.clientId = v.cid.trim(); savePrefs(); drive.client = null; render(); }); }
+
+/* ---------------- backup / export ---------------- */
+async function exportBackup() {
+  toast('Preparing encrypted backup…');
+  await sealLocal();
+  const atts = {};
+  for (const id of referencedPhotos()) { await photoUrl(id).catch(() => {}); const enc = await idb.get('att:' + id); if (enc) atts[id] = b64(enc); }
+  download(`inkwell-backup-${todayStr()}.inkwell`, JSON.stringify({ app: 'inkwell', type: 'backup', createdAt: Date.now(), vault: S.vault, atts }), 'application/json');
+}
+async function importBackup(file) {
+  let bk; try { bk = JSON.parse(await file.text()); } catch { return toast('That file is not a valid backup'); }
+  if (!bk || bk.app !== 'inkwell' || !bk.vault) return toast('That file is not an Inkwell backup');
+  const doImport = async dek => {
+    const data = JSON.parse(td.decode(await open_(dek, bk.vault.data)));
+    for (const [id, b] of Object.entries(bk.atts || {})) { if (await idb.get('att:' + id)) continue; const raw = await openBin(dek, unb64(b)); await idb.set('att:' + id, await sealBin(S.dek, raw)); }
+    const n = Object.keys(data.entries || {}).length; mergeData(S.data, data); markDirty(); render(); toast(`Merged ${n} entries from backup`);
+  };
+  try { await doImport(S.dek); return; } catch { /* different key — ask for that backup's password */ }
+  formBox('Unlock backup', 'This backup was made with a different key. Enter the password that was used for it.', [{ name: 'pw', label: 'Backup password', type: 'password' }], 'Import', async v => {
+    let raw; try { raw = await unwrapWithPassword(bk.vault, v.pw); } catch { throw new Error('Wrong password for this backup.'); }
+    await doImport(await importDek(raw)); raw.fill(0);
+  });
+}
+function exportMarkdown() {
+  confirmBox('Export readable copy?', 'This creates an <b>unencrypted</b> Markdown file anyone can read. Keep it somewhere safe or delete it after use.', 'Export').then(ok => {
+    if (!ok) return;
+    const md = entries().slice().reverse().map(e => `## ${fmtLong(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''}\n\n### ${e.title || 'Untitled'}\n\n${[e.mood ? 'Mood: ' + MOODS[e.mood].e + ' ' + MOODS[e.mood].n : '', e.weather ? 'Weather: ' + e.weather : '', e.location ? 'Place: ' + e.location : '', (e.tags || []).length ? 'Tags: ' + e.tags.map(t => '#' + t).join(' ') : ''].filter(Boolean).join(' · ')}\n\n${e.text || ''}\n${(e.gratitude || []).filter(Boolean).length ? '\n**Grateful for:**\n' + e.gratitude.filter(Boolean).map(g => '- ' + g).join('\n') + '\n' : ''}`).join('\n---\n\n');
+    download(`inkwell-diary-${todayStr()}.md`, `# My Diary\n\nExported ${new Date().toLocaleString()}\n\n` + md, 'text/markdown');
+  });
+}
+function printDialog(preset) {
+  const all = entries(); const first = all.length ? all[all.length - 1].date : todayStr();
+  formBox('Print or save as PDF', 'Pick the dates to include. In the print dialog choose “Save as PDF” to keep a copy.', [{ name: 'a', label: 'From', type: 'date', value: preset || first }, { name: 'b', label: 'To', type: 'date', value: preset || todayStr() }], 'Print', async v => { await printEntries(entries().filter(e => e.date >= v.a && e.date <= v.b).reverse()); });
+}
+async function printEntries(list) {
+  if (!list.length) throw new Error('No entries in that range.');
+  const pa = $('#printArea');
+  pa.innerHTML = `<h1 style="font-family:Fraunces,serif;font-weight:400">My Diary</h1>` + list.map(e => `<div class="p-entry"><div class="p-date">${fmtLong(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''} ${e.mood ? MOODS[e.mood].e : ''} ${e.weather || ''} ${e.location ? '· ' + esc(e.location) : ''}</div><h2>${esc(e.title || 'Untitled')}</h2><div class="rich">${sanitize(e.html)}</div>${(e.gratitude || []).filter(Boolean).length ? `<p><i>Grateful for:</i> ${e.gratitude.filter(Boolean).map(esc).join(' · ')}</p>` : ''}${(e.tags || []).length ? `<p style="color:#777">${e.tags.map(t => '#' + esc(t)).join(' ')}</p>` : ''}<div class="p-photos">${(e.photos || []).map(p => `<img data-att="${p.id}">`).join('')}</div></div>`).join('');
+  await Promise.all($$('img[data-att]', pa).map(async i => { i.src = await photoUrl(i.dataset.att); await i.decode().catch(() => {}); }));
+  setTimeout(() => { window.print(); setTimeout(() => pa.innerHTML = '', 500); }, 100);
+}
+
+/* =====================================================================
+   READER
+   ===================================================================== */
+function openReader(id) {
+  const e = S.data.entries[id]; if (!e) return;
+  $$('#layer .scrim.reader-l').forEach(closeLayer);
+  const list = entries(); const i = list.findIndex(x => x.id === id);
+  const prev = list[i + 1], next = list[i - 1];
+  const d = layer(`<div class="sheet"><div class="sheet-top">
+      <button class="icon-btn" data-x title="Close">${ico('x')}</button><span class="spacer"></span>
+      <button class="icon-btn" data-nav="${prev ? prev.id : ''}" ${prev ? '' : 'disabled style="opacity:.3"'} title="Older">${ico('left')}</button>
+      <button class="icon-btn" data-nav="${next ? next.id : ''}" ${next ? '' : 'disabled style="opacity:.3"'} title="Newer">${ico('right')}</button>
+      <button class="icon-btn ${e.fav ? 'on' : ''}" data-fav title="Favourite">${ico('star')}</button>
+      <button class="icon-btn" data-print title="Print">${ico('printer')}</button>
+      <button class="icon-btn" data-del title="Delete">${ico('trash')}</button>
+      <button class="btn primary sm" data-edit>${ico('pen')}Edit</button></div>
+    <div class="reader"><div class="rd">${fmtLong(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''}</div>
+      <h2 class="rt">${esc(e.title || 'Untitled')}</h2>
+      <div class="meta" style="font-size:14px">${e.mood ? `<span class="chip">${MOODS[e.mood].e} ${MOODS[e.mood].n}</span>` : ''}${e.weather ? `<span class="chip">${e.weather} ${(WEATHER.find(w => w[0] === e.weather) || [])[1] || ''}</span>` : ''}${e.location ? `<span class="chip">${ico('pin')}${esc(e.location)}</span>` : ''}</div>
+      <div class="reader-body rich">${sanitize(e.html) || '<p class="muted">No words — just a moment.</p>'}</div>
+      ${(e.photos || []).length ? `<div class="r-photos">${e.photos.map(p => `<div class="ph"><img data-att="${p.id}" alt=""></div>`).join('')}</div>` : ''}
+      ${(e.gratitude || []).filter(Boolean).length ? `<div class="box" style="margin-top:22px"><h4>${ico('heart')}Grateful for</h4>${e.gratitude.filter(Boolean).map((g, k) => `<div style="font-family:var(--write);font-size:17px;padding:4px 0"><span style="color:var(--accent);font-family:var(--display);font-style:italic">${k + 1}.</span> ${esc(g)}</div>`).join('')}</div>` : ''}
+      ${(e.tags || []).length ? `<div class="chips" style="margin-top:20px">${e.tags.map(t => `<span class="chip tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      <p class="muted" style="font-size:12px;margin-top:26px">${wordCount(e.text || '')} words · last edited ${new Date(e.updatedAt).toLocaleString()}</p></div></div>`, 'scrim reader-l');
+  loadPhotos(d);
+  d.onclick = async ev => {
+    if (ev.target === d || ev.target.closest('[data-x]')) return closeLayer(d);
+    const n = ev.target.closest('[data-nav]'); if (n && n.dataset.nav) return openReader(n.dataset.nav);
+    if (ev.target.closest('[data-edit]')) { closeLayer(d); return openEditor(id); }
+    if (ev.target.closest('[data-fav]')) { e.fav = !e.fav; e.updatedAt = Date.now(); markDirty(); ev.target.closest('[data-fav]').classList.toggle('on', e.fav); render(); return; }
+    if (ev.target.closest('[data-print]')) return printEntries([e]);
+    if (ev.target.closest('[data-del]')) { if (await confirmBox('Delete this entry?', 'It will be removed from all your devices. This cannot be undone.', 'Delete', true)) { deleteEntry(id); closeLayer(d); toast('Entry deleted'); } return; }
+    const img = ev.target.closest('.ph img'); if (img && img.src) lightbox(img.src);
+  };
+}
+function deleteEntry(id) { delete S.data.entries[id]; S.data.deleted[id] = Date.now(); markDirty(); render(); }
+function lightbox(src) { const d = layer(`<img src="${src}" alt="">`, 'lightbox'); d.onclick = () => closeLayer(d); }
+
+/* =====================================================================
+   EDITOR
+   ===================================================================== */
+function openEditor(id, date) {
+  const base = id ? S.data.entries[id] : null;
+  S.editing = base ? JSON.parse(JSON.stringify(base)) : { id: uid(), date: date || todayStr(), time: date && date !== todayStr() ? '' : nowTime(), title: '', html: '', text: '', mood: null, weather: '', location: '', tags: [], gratitude: ['', '', ''], photos: [], fav: false, createdAt: Date.now(), updatedAt: Date.now() };
+  S.editing.gratitude = S.editing.gratitude || ['', '', ''];
+  const e = S.editing; const ed = $('#editor');
+  ed.innerHTML = `<div class="ed-top">
+      <button class="icon-btn" data-ed="close" title="Close (Esc)">${ico('x')}</button>
+      <input type="date" id="edDate" value="${e.date}" max="${todayStr()}"><input type="time" id="edTime" value="${e.time || ''}" class="hide-m">
+      <span class="ed-status" id="edStatus">${base ? 'Saved' : 'New entry'}</span><span class="spacer"></span>
+      <button class="icon-btn" data-ed="prompt" title="Writing prompt">${ico('sparkle')}</button>
+      <button class="icon-btn ${e.fav ? 'on' : ''}" data-ed="fav" title="Favourite">${ico('star')}</button>
+      <button class="btn primary sm" data-ed="done">Done</button></div>
+    <div class="ed-scroll"><div class="ed-page">
+      <div class="ed-dateline" id="edDl">${fmtLong(e.date)}</div>
+      <input class="ed-title" id="edTitle" placeholder="Give this day a title…" value="${esc(e.title)}" maxlength="140">
+      <div class="ed-meta">
+        <div class="moods" id="edMood">${MOODS.slice(1).map((m, i) => `<button data-mood="${i + 1}" class="${e.mood === i + 1 ? 'on' : ''}" title="${m.n}">${m.e}</button>`).join('')}</div>
+        <label class="meta-input"><select id="edWeather">${WEATHER.map(([v, n]) => `<option value="${v}" ${e.weather === v ? 'selected' : ''}>${v ? v + ' ' : ''}${n}</option>`).join('')}</select></label>
+        <label class="meta-input">${ico('pin')}<input id="edLoc" placeholder="Where were you?" value="${esc(e.location)}"></label>
+      </div>
+      <div id="edPrompt"></div>
+      <div class="tbar" id="tbar">
+        <button data-cmd="bold" title="Bold"><b>B</b></button><button data-cmd="italic" title="Italic"><i style="font-family:Georgia">I</i></button><button data-cmd="underline" title="Underline"><u>U</u></button><button data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+        <span class="sep"></span><button data-block="h2" title="Heading" style="font-family:var(--display)">H</button><button data-block="blockquote" title="Quote" style="font-size:20px;font-family:Georgia">“</button>
+        <button data-cmd="insertUnorderedList" title="Bullet list">•≡</button><button data-cmd="insertOrderedList" title="Numbered list">1.</button><button data-cmd="insertHorizontalRule" title="Divider">✦</button>
+        <span class="sep"></span><button data-ed="photo" title="Add photos">${ico('image')}</button><button data-cmd="removeFormat" title="Clear formatting" style="font-size:12px">Tx</button>
+      </div>
+      <div class="ed-body rich" id="edBody" contenteditable="true" spellcheck="true" data-ph="Dear diary…">${sanitize(e.html)}</div>
+      <input type="file" id="edFile" accept="image/*" multiple hidden>
+      <div class="ed-photos" id="edPhotos"></div>
+      <div class="ed-extra">
+        <div class="box grat"><h4>${ico('heart')}Three things I'm grateful for</h4>${[0, 1, 2].map(i => `<div class="gl" data-n="${i + 1}."><input data-g="${i}" value="${esc(e.gratitude[i] || '')}" placeholder="${['Something small…', 'Someone…', 'A moment…'][i]}"></div>`).join('')}</div>
+        <div class="box"><h4>${ico('tag')}Tags</h4><div class="tag-input" id="edTags"></div><div class="sugg" id="edSugg"></div></div>
+      </div>
+      <div class="ed-foot"><span id="edWords">0 words</span><span id="edRead"></span></div>
+    </div></div>`;
+  ed.hidden = false; hydrateIcons(ed);
+  renderEdTags(); renderEdPhotos(); updateCounts();
+  const body = $('#edBody');
+  setTimeout(() => (base ? body : $('#edTitle')).focus(), 80);
+
+  $('#edTitle').oninput = ev => { e.title = ev.target.value; touchEditing(); };
+  $('#edDate').onchange = ev => { if (ev.target.value) { e.date = ev.target.value; $('#edDl').textContent = fmtLong(e.date); touchEditing(); } };
+  $('#edTime').onchange = ev => { e.time = ev.target.value; touchEditing(); };
+  $('#edWeather').onchange = ev => { e.weather = ev.target.value; touchEditing(); };
+  $('#edLoc').oninput = ev => { e.location = ev.target.value; touchEditing(); };
+  $$('[data-g]', ed).forEach(i => i.oninput = () => { e.gratitude[+i.dataset.g] = i.value; touchEditing(); });
+  $('#edMood').onclick = ev => { const b = ev.target.closest('[data-mood]'); if (!b) return; const v = +b.dataset.mood; e.mood = e.mood === v ? null : v; $$('#edMood button').forEach(x => x.classList.toggle('on', +x.dataset.mood === e.mood)); if (e.mood) b.style.animation = 'pop .35s'; setTimeout(() => b.style.animation = '', 400); touchEditing(); };
+  body.oninput = () => { e.html = sanitize(body.innerHTML); e.text = body.innerText.trim(); updateCounts(); touchEditing(); };
+  body.onpaste = ev => { ev.preventDefault(); const t = (ev.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); };
+  $('#tbar').onmousedown = ev => { if (ev.target.closest('button')) ev.preventDefault(); };
+  $('#tbar').onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.cmd) { body.focus(); document.execCommand(b.dataset.cmd, false, null); }
+    else if (b.dataset.block) { body.focus(); const cur = document.queryCommandValue('formatBlock').toLowerCase(); document.execCommand('formatBlock', false, cur === b.dataset.block ? 'p' : b.dataset.block); }
+    body.oninput();
+  };
+  $('#edFile').onchange = ev => { const f = [...ev.target.files]; ev.target.value = ''; addPhotoFiles(f); };
+  body.ondrop = ev => { const f = [...(ev.dataTransfer.files || [])].filter(x => x.type.startsWith('image/')); if (f.length) { ev.preventDefault(); addPhotoFiles(f); } };
+  ed.onclick = ev => {
+    const a = ev.target.closest('[data-ed]'); if (!a) return;
+    const k = a.dataset.ed;
+    if (k === 'close' || k === 'done') closeEditor();
+    else if (k === 'fav') { e.fav = !e.fav; a.classList.toggle('on', e.fav); touchEditing(); }
+    else if (k === 'photo') $('#edFile').click();
+    else if (k === 'prompt') { const p = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; $('#edPrompt').innerHTML = `<div class="prompt-pill">${ico('sparkle')}<span style="flex:1">${esc(p)}</span><button class="link" style="font-family:var(--ui);font-style:normal;font-size:13px" id="usePrompt">Use</button></div>`; $('#usePrompt').onclick = () => { body.focus(); document.execCommand('insertHTML', false, `<h3>${esc(p)}</h3><p><br></p>`); $('#edPrompt').innerHTML = ''; body.oninput(); }; }
+  };
+}
+function isEmpty(e) { return !e.title.trim() && !(e.text || '').trim() && !(e.photos || []).length && !(e.gratitude || []).some(g => g && g.trim()); }
+function touchEditing() {
+  const e = S.editing; if (!e) return;
+  e.updatedAt = Date.now();
+  if (!isEmpty(e)) { S.data.entries[e.id] = JSON.parse(JSON.stringify(e)); delete S.data.deleted[e.id]; markDirty(); const st = $('#edStatus'); if (st) st.textContent = 'Saving…'; clearTimeout(touchEditing.t); touchEditing.t = setTimeout(() => { const s = $('#edStatus'); if (s) s.textContent = 'Saved · encrypted'; }, 900); }
+}
+function updateCounts() { const w = wordCount(S.editing.text || ''); $('#edWords').textContent = w + (w === 1 ? ' word' : ' words'); $('#edRead').textContent = w > 60 ? Math.max(1, Math.round(w / 220)) + ' min read' : ''; }
+function renderEdTags() {
+  const e = S.editing; const box = $('#edTags');
+  const old = $('#tagIn'); if (old) old.onblur = null;
+  box.innerHTML = e.tags.map(t => `<span class="chip tag">${esc(t)}<button data-rm="${esc(t)}">×</button></span>`).join('') + `<input id="tagIn" placeholder="${e.tags.length ? 'Add another…' : 'Add a tag and press Enter'}">`;
+  const known = allTags().map(t => t[0]); const sugg = [...new Set([...known, ...SUGGESTED_TAGS])].filter(t => !e.tags.includes(t)).slice(0, 10);
+  $('#edSugg').innerHTML = sugg.map(t => `<button data-add="${esc(t)}">+ ${esc(t)}</button>`).join('');
+  const add = (t, refocus = true) => { t = t.toLowerCase().trim().replace(/^#/, '').replace(/[^\p{L}\p{N}\-_ ]/gu, '').replace(/\s+/g, '-').slice(0, 30); if (t && !e.tags.includes(t)) { e.tags.push(t); touchEditing(); } renderEdTags(); if (refocus) $('#tagIn').focus(); };
+  const inp = $('#tagIn');
+  inp.onkeydown = ev => { if ((ev.key === 'Enter' || ev.key === ',') && inp.value.trim()) { ev.preventDefault(); add(inp.value); } else if (ev.key === 'Backspace' && !inp.value && e.tags.length) { e.tags.pop(); touchEditing(); renderEdTags(); $('#tagIn').focus(); } };
+  inp.onblur = () => { if (inp.value.trim()) add(inp.value, false); };
+  box.onclick = ev => { const r = ev.target.closest('[data-rm]'); if (r) { e.tags = e.tags.filter(t => t !== r.dataset.rm); touchEditing(); renderEdTags(); } };
+  $('#edSugg').onclick = ev => { const a = ev.target.closest('[data-add]'); if (a) add(a.dataset.add); };
+}
+function renderEdPhotos() {
+  const e = S.editing; const box = $('#edPhotos'); if (!box) return;
+  box.innerHTML = (e.photos || []).map(p => `<div class="ph"><img data-att="${p.id}" alt=""><button data-rmp="${p.id}" title="Remove">${ico('x')}</button></div>`).join('');
+  loadPhotos(box);
+  box.onclick = ev => { const r = ev.target.closest('[data-rmp]'); if (r) { e.photos = e.photos.filter(p => p.id !== r.dataset.rmp); touchEditing(); renderEdPhotos(); return; } const img = ev.target.closest('img'); if (img && img.src) lightbox(img.src); };
+}
+function closeEditor(silent) {
+  const e = S.editing; if (!e) return;
+  if (isEmpty(e)) { if (S.data.entries[e.id]) { delete S.data.entries[e.id]; S.data.deleted[e.id] = Date.now(); markDirty(); } }
+  else if (!silent) toast('Saved & encrypted ✦');
+  const ti = $('#tagIn'); if (ti) ti.onblur = null;
+  S.editing = null; $('#editor').hidden = true; $('#editor').innerHTML = '';
+  if (!silent) render();
+}
+
+/* =====================================================================
+   AUTO-LOCK, PRIVACY, SHORTCUTS
+   ===================================================================== */
+['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { S.lastActivity = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (S.dek && prefs.autoLock && Date.now() - S.lastActivity > prefs.autoLock * 60000) lock();
+  if (S.sync === 'ok') setSync('ok');
+}, 15000);
+setInterval(() => { if (S.dek && prefs.drive && drive.valid() && !S.editing) syncNow(); }, 120000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { S.hiddenAt = Date.now(); if (prefs.blur && S.dek) document.body.classList.add('veiled'); if (S.localPending) sealLocal(); }
+  else {
+    document.body.classList.remove('veiled');
+    if (S.dek && prefs.autoLock && S.hiddenAt && Date.now() - S.hiddenAt > prefs.autoLock * 60000) lock();
+    else if (S.dek && prefs.drive && drive.valid()) syncNow();
+  }
+});
+addEventListener('blur', () => { if (prefs.blur && S.dek) document.body.classList.add('veiled'); });
+addEventListener('focus', () => document.body.classList.remove('veiled'));
+addEventListener('beforeunload', e => { if (S.localPending || (S.remoteDirty && prefs.drive && drive.valid())) { if (S.localPending) sealLocal(); e.preventDefault(); e.returnValue = ''; } });
+addEventListener('online', () => S.dek && syncNow());
+addEventListener('keydown', e => {
+  if (!S.dek) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'n') { e.preventDefault(); if (!S.editing) openEditor(); }
+  else if (mod && e.key.toLowerCase() === 'l') { e.preventDefault(); lock(); }
+  else if (e.key === 'Escape') { const top = $('#layer').lastElementChild; if (top) closeLayer(top); else if (S.editing) closeEditor(); }
+});
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+(async function boot() {
+  applyPrefs(); hydrateIcons();
+  if (!window.crypto || !crypto.subtle) { gate(`<h1>Ink<em>well</em></h1><p class="sub">This browser can't do secure encryption here. Open the app over <b>https://</b> or <b>http://localhost</b>.</p>`); return; }
+  drive.restore();
+  S.vault = await idb.get('vault');
+  if (S.vault) showUnlock(); else showWelcome();
+})();
+</script>
+</body>
+</html>
