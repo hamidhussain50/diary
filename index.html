@@ -11,7 +11,7 @@
 <title>Inkwell — Private Diary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Caveat:wght@500;600&family=Noto+Nastaliq+Urdu:wght@400..700&family=Gulzar&family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 /* ============ THEMES ============ */
@@ -39,9 +39,11 @@
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -12px rgba(0,0,0,.6); --blob1:#21402f; --blob2:#3a3a22; --blob3:#1d3540;
   --danger:#f2766b; --ok:#8fc79a;
 }
-:root { --display:'Fraunces', Georgia, serif; --ui:'Plus Jakarta Sans', system-ui, sans-serif; --write:'Newsreader', Georgia, serif; --write-size:19px; --r:18px; --r-sm:12px; }
-[data-font="sans"] { --write:'Plus Jakarta Sans', system-ui, sans-serif; }
-[data-font="hand"] { --write:'Caveat', 'Segoe Print', cursive; }
+:root { --urdu:'Noto Nastaliq Urdu'; --display:'Fraunces', var(--urdu), Georgia, serif; --ui:'Plus Jakarta Sans', var(--urdu), system-ui, sans-serif; --write:'Newsreader', var(--urdu), Georgia, serif; --write-size:19px; --r:18px; --r-sm:12px; }
+[data-urdu="gulzar"] { --urdu:'Gulzar'; }
+[data-urdu="naskh"] { --urdu:'Noto Naskh Arabic'; }
+[data-font="sans"] { --write:'Plus Jakarta Sans', var(--urdu), system-ui, sans-serif; }
+[data-font="hand"] { --write:'Caveat', var(--urdu), 'Segoe Print', cursive; }
 
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -278,10 +280,11 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .ed-body:empty::before{content:attr(data-ph);color:var(--muted);font-style:italic;pointer-events:none}
 .rich h2{font-family:var(--display);font-weight:500;font-size:1.45em;margin:1.1em 0 .4em;line-height:1.25}
 .rich h3{font-family:var(--display);font-weight:500;font-size:1.2em;margin:1em 0 .3em}
-.rich blockquote{margin:1em 0;padding:.3em 0 .3em 1.1em;border-left:3px solid var(--accent);color:var(--ink2);font-style:italic}
+.rich blockquote{margin:1em 0;padding-block:.3em;padding-inline:1.1em 0;border-inline-start:3px solid var(--accent);color:var(--ink2);font-style:italic}
 .rich hr{border:0;text-align:center;margin:1.6em 0}
 .rich hr::after{content:"✦  ✦  ✦";color:var(--muted);letter-spacing:.4em;font-size:12px}
-.rich ul,.rich ol{padding-left:1.4em}
+.rich ul,.rich ol{padding-inline-start:1.4em;padding-left:0}
+.rich p,.rich div,.rich li,.rich h2,.rich h3,.rich blockquote{unicode-bidi:plaintext}
 .rich p,.rich div{margin:0 0 .2em}
 .ed-photos,.r-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:22px 0}
 .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--surface2)}
@@ -291,9 +294,9 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .ed-extra{margin-top:26px;display:grid;gap:14px}
 .box{padding:18px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .box h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:8px}
-.grat input{width:100%;border:0;border-bottom:1px dashed var(--line);background:transparent;outline:none;padding:8px 0 8px 26px;font-family:var(--write);font-size:17px;position:relative}
+.grat input{width:100%;border:0;border-bottom:1px dashed var(--line);background:transparent;outline:none;padding-block:8px;padding-inline:26px 0;font-family:var(--write);font-size:17px;position:relative}
 .grat .gl{position:relative}
-.grat .gl::before{content:attr(data-n);position:absolute;left:0;top:9px;font-family:var(--display);font-style:italic;color:var(--accent)}
+.grat .gl::before{content:attr(data-n);position:absolute;inset-inline-start:0;top:9px;font-family:var(--display);font-style:italic;color:var(--accent)}
 .tag-input{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tag-input input{flex:1;min-width:140px;border:0;outline:none;background:transparent;padding:6px 2px}
 .sugg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -302,6 +305,25 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .ed-foot{display:flex;gap:16px;color:var(--muted);font-size:12.5px;margin-top:20px}
 .prompt-pill{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--accent-soft);color:var(--ink2);margin-bottom:18px;font-family:var(--display);font-style:italic;font-size:17px;animation:rise .3s both}
 .prompt-pill .ico{color:var(--accent);margin-top:3px}
+
+/* ============ URDU ============ */
+:lang(ur){letter-spacing:0!important;font-style:normal}
+:lang(ur) em,:lang(ur) i,:lang(ur) blockquote{font-style:normal}
+.ed-body:lang(ur),.reader-body:lang(ur){font-family:var(--urdu),'Newsreader',serif;font-size:calc(var(--write-size) + 1px);line-height:2.45}
+.ed-body:lang(ur):empty::before{font-style:normal}
+.ed-title:lang(ur),h2.rt:lang(ur){font-family:var(--urdu),'Fraunces',serif;font-size:34px;line-height:2;font-weight:400}
+.entry-card h3:lang(ur){font-family:var(--urdu),'Fraunces',serif;font-size:19px;line-height:2;font-weight:400}
+.entry-card .ex:lang(ur){font-family:var(--urdu),'Newsreader',serif;font-size:15px;line-height:2.2}
+.grat input:lang(ur),.meta-input input:lang(ur){font-family:var(--urdu),'Plus Jakarta Sans',sans-serif;line-height:2}
+.mini-entry b:lang(ur){font-family:var(--urdu);font-weight:400;line-height:2}
+.urdu-sample{font-family:var(--urdu);font-size:22px;line-height:2;direction:rtl}
+.lang-seg button{min-width:46px}
+.lang-seg button[data-lang="ur"]{font-family:var(--urdu),serif;font-size:14px;line-height:1.2;padding-top:4px}
+.kmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:46vh;overflow:auto;margin:12px 0}
+.kmap div{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;background:var(--surface2);font-size:13px}
+.kmap b{font-family:ui-monospace,monospace;color:var(--muted);font-weight:600}
+.kmap span{font-family:var(--urdu);font-size:18px;line-height:1.6}
+.icon-btn.kbd-on{color:var(--accent);background:var(--accent-soft)}
 
 /* ============ READER / MODAL ============ */
 .scrim{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--ink) 35%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fade .2s both}
@@ -493,6 +515,15 @@ const hydrateIcons = (root = document) => $$('[data-i]', root).forEach(el => { e
 const MOODS = [null,
   { e: '😞', n: 'Awful' }, { e: '😕', n: 'Low' }, { e: '😐', n: 'Okay' }, { e: '🙂', n: 'Good' }, { e: '😄', n: 'Great' }];
 const WEATHER = [['', 'Weather'], ['☀️', 'Sunny'], ['⛅', 'Partly cloudy'], ['☁️', 'Cloudy'], ['🌧️', 'Rainy'], ['⛈️', 'Stormy'], ['🌫️', 'Foggy'], ['🌬️', 'Windy'], ['❄️', 'Cold'], ['🔥', 'Hot']];
+const UR_MAP = {
+  a: 'ا', A: 'آ', b: 'ب', p: 'پ', t: 'ت', T: 'ٹ', C: 'ث', j: 'ج', c: 'چ', H: 'ح', K: 'خ', d: 'د', D: 'ڈ', Z: 'ذ', r: 'ر', R: 'ڑ', z: 'ز', X: 'ژ',
+  s: 'س', x: 'ش', S: 'ص', J: 'ض', v: 'ط', V: 'ظ', e: 'ع', G: 'غ', f: 'ف', q: 'ق', k: 'ک', g: 'گ', l: 'ل', m: 'م', n: 'ن', N: 'ں',
+  w: 'و', W: 'ؤ', h: 'ہ', o: 'ھ', O: 'ۃ', u: 'ء', U: 'ئ', i: 'ی', y: 'ے', Y: 'ۓ', E: 'ٰ', F: 'َ', I: 'ِ', P: 'ُ', M: 'ّ', L: 'ً',
+  '.': '۔', ',': '،', ';': '؛', '?': '؟', '%': '٪'
+};
+const UR_PH = { title: 'آج کے دن کو ایک عنوان دیں…', body: 'پیاری ڈائری…', loc: 'آپ کہاں تھے؟', grat: ['کوئی چھوٹی سی بات…', 'کوئی شخص…', 'کوئی لمحہ…'] };
+const EN_PH = { title: 'Give this day a title…', body: 'Dear diary…', loc: 'Where were you?', grat: ['Something small…', 'Someone…', 'A moment…'] };
+const langAttr = e => e && e.lang === 'ur' ? 'lang="ur" dir="rtl"' : 'dir="auto"';
 const SUGGESTED_TAGS = ['family', 'work', 'faith', 'health', 'friends', 'travel', 'learning', 'gratitude', 'ideas', 'goals', 'milestone', 'reflection'];
 const PROMPTS = [
   'What made you smile today, even for a moment?', 'What is something you learned today?', 'Describe today in three words — then explain them.',
@@ -507,11 +538,12 @@ const PROMPTS = [
 
 /* ---------------- prefs (non-sensitive, local only) ---------------- */
 const PREF_KEY = 'inkwell.prefs';
-const prefs = Object.assign({ theme: 'paper', font: 'serif', size: 19, autoLock: 5, blur: true, drive: false, clientId: '' }, JSON.parse(localStorage.getItem(PREF_KEY) || '{}'));
+const prefs = Object.assign({ theme: 'paper', font: 'serif', size: 19, autoLock: 5, blur: true, drive: false, clientId: '', lang: 'en', urduFont: 'nastaliq', phonetic: matchMedia('(pointer: fine)').matches }, JSON.parse(localStorage.getItem(PREF_KEY) || '{}'));
 const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
 function applyPrefs() {
   document.documentElement.dataset.theme = prefs.theme;
   document.documentElement.dataset.font = prefs.font;
+  document.documentElement.dataset.urdu = prefs.urduFont;
   document.documentElement.style.setProperty('--write-size', prefs.size + 'px');
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   $('meta[name=theme-color]').setAttribute('content', bg);
@@ -1007,8 +1039,8 @@ function entryCard(e, q = '') {
   return `<article class="card entry-card" data-open="${e.id}">
     <div class="date-col"><div class="dn">${d.getDate()}</div><div class="dw">${WD[d.getDay()]}</div></div>
     <div><div class="meta">${e.time ? `<span>${fmtTime(e.time)}</span>` : ''}${e.weather ? `<span>${e.weather}</span>` : ''}${e.location ? `<span class="row" style="gap:3px">${ico('pin')}${esc(e.location)}</span>` : ''}${e.fav ? `<svg class="ico fav-star" viewBox="0 0 24 24"><path d="${ICONS.star}"/></svg>` : ''}</div>
-      <h3>${e.title ? hl(e.title, q) : '<span class="muted" style="font-style:italic">Untitled</span>'}</h3>
-      <p class="ex">${snippet(e, q)}</p>
+      <h3 ${e.title ? langAttr(e) : ''}>${e.title ? hl(e.title, q) : '<span class="muted" style="font-style:italic">Untitled</span>'}</h3>
+      <p class="ex" ${langAttr(e)}>${snippet(e, q)}</p>
       ${(e.tags || []).length ? `<div class="chips">${e.tags.map(t => `<span class="chip tag">${esc(t)}</span>`).join('')}</div>` : ''}</div>
     <div class="side-col">${e.mood ? `<span class="mood-big" title="${MOODS[e.mood].n}">${MOODS[e.mood].e}</span>` : ''}${ph ? `<img class="thumb" data-att="${ph.id}" alt="">` : ''}</div>
   </article>`;
@@ -1068,7 +1100,7 @@ function viewCalendar() {
     <div class="cal-grid">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(w => `<div class="wd">${w}</div>`).join('')}${cells}</div></div>
   <div class="card day-panel"><div class="eyebrow muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600">${pd(sel).toLocaleDateString(undefined, { weekday: 'long' })}</div>
     <h3>${pd(sel).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</h3>
-    ${selList.length ? selList.map(e => `<div class="mini-entry" data-open="${e.id}"><div class="meta">${e.time ? fmtTime(e.time) : ''} ${e.mood ? MOODS[e.mood].e : ''} ${e.weather || ''}</div><b>${esc(e.title || 'Untitled')}</b><div class="muted" style="font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc((e.text || '').slice(0, 140))}</div></div>`).join('') : `<p class="muted" style="font-size:14px">No entries on this day.</p>`}
+    ${selList.length ? selList.map(e => `<div class="mini-entry" data-open="${e.id}"><div class="meta">${e.time ? fmtTime(e.time) : ''} ${e.mood ? MOODS[e.mood].e : ''} ${e.weather || ''}</div><b ${langAttr(e)}>${esc(e.title || 'Untitled')}</b><div class="muted" ${langAttr(e)} style="font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc((e.text || '').slice(0, 140))}</div></div>`).join('') : `<p class="muted" style="font-size:14px">No entries on this day.</p>`}
     <button class="btn primary" style="width:100%;margin-top:16px" data-newfor="${sel}">${ico('pen')}Write for this day</button></div></div>`;
 }
 
@@ -1170,6 +1202,8 @@ function viewSettings() {
   <div class="card set-sec"><h3>${ico('palette')}Appearance</h3><p>Choose the mood of your diary.</p>
     <div class="set-row"><div class="t"><b>Theme</b><span>${themes.find(t => t[0] === prefs.theme)[3]}</span></div><div class="swatches">${themes.map(([k, bg, ac, n]) => `<button class="sw ${prefs.theme === k ? 'on' : ''}" data-theme-set="${k}" style="background:${bg}" title="${n}"><i style="background:${ac}"></i></button>`).join('')}</div></div>
     <div class="set-row"><div class="t"><b>Writing font</b><span>Used for your entries</span></div><select class="input" style="width:auto" id="fontSel"><option value="serif" ${prefs.font === 'serif' ? 'selected' : ''}>Newsreader (serif)</option><option value="sans" ${prefs.font === 'sans' ? 'selected' : ''}>Jakarta (sans)</option><option value="hand" ${prefs.font === 'hand' ? 'selected' : ''}>Caveat (handwritten)</option></select></div>
+    <div class="set-row"><div class="t"><b>Urdu font</b><span class="urdu-sample" style="display:block;text-align:left;font-size:20px">میری ڈائری، میری باتیں</span></div><select class="input" style="width:auto" id="urduSel"><option value="nastaliq" ${prefs.urduFont === 'nastaliq' ? 'selected' : ''}>Noto Nastaliq (classic)</option><option value="gulzar" ${prefs.urduFont === 'gulzar' ? 'selected' : ''}>Gulzar (Nastaliq, elegant)</option><option value="naskh" ${prefs.urduFont === 'naskh' ? 'selected' : ''}>Naskh (compact)</option></select></div>
+    <div class="set-row"><div class="t"><b>Urdu phonetic typing</b><span>Type Urdu with an English keyboard (laptop)</span></div><button class="switch ${prefs.phonetic ? 'on' : ''}" id="phSet"></button></div>
     <div class="set-row"><div class="t"><b>Text size</b><span>${prefs.size}px</span></div><input type="range" min="15" max="24" value="${prefs.size}" id="sizeSel" style="accent-color:var(--accent)"></div></div>
   <div class="card set-sec"><h3>${ico('shield')}Security</h3><p>Your diary is encrypted with AES-256-GCM. The key is derived from your password with PBKDF2 (600,000 rounds) and lives only in memory while unlocked.</p>
     <div class="set-row"><div class="t"><b>Auto-lock</b><span>Lock after inactivity or when away</span></div><select class="input" style="width:auto" id="lockSel">${[[1, '1 minute'], [3, '3 minutes'], [5, '5 minutes'], [10, '10 minutes'], [30, '30 minutes'], [0, 'Never']].map(([v, l]) => `<option value="${v}" ${prefs.autoLock === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
@@ -1212,6 +1246,8 @@ function bindView(m) {
 }
 function bindSettings(m) {
   $('#fontSel', m).onchange = e => { prefs.font = e.target.value; savePrefs(); applyPrefs(); };
+  $('#urduSel', m).onchange = e => { prefs.urduFont = e.target.value; savePrefs(); applyPrefs(); };
+  $('#phSet', m).onclick = e => { prefs.phonetic = !prefs.phonetic; savePrefs(); e.currentTarget.classList.toggle('on', prefs.phonetic); };
   $('#sizeSel', m).oninput = e => { prefs.size = +e.target.value; savePrefs(); applyPrefs(); e.target.closest('.set-row').querySelector('.t span').textContent = prefs.size + 'px'; };
   $('#lockSel', m).onchange = e => { prefs.autoLock = +e.target.value; savePrefs(); toast('Auto-lock updated'); };
   $('#blurSw', m).onclick = e => { prefs.blur = !prefs.blur; savePrefs(); e.currentTarget.classList.toggle('on', prefs.blur); };
@@ -1281,7 +1317,7 @@ function printDialog(preset) {
 async function printEntries(list) {
   if (!list.length) throw new Error('No entries in that range.');
   const pa = $('#printArea');
-  pa.innerHTML = `<h1 style="font-family:Fraunces,serif;font-weight:400">My Diary</h1>` + list.map(e => `<div class="p-entry"><div class="p-date">${fmtLong(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''} ${e.mood ? MOODS[e.mood].e : ''} ${e.weather || ''} ${e.location ? '· ' + esc(e.location) : ''}</div><h2>${esc(e.title || 'Untitled')}</h2><div class="rich">${sanitize(e.html)}</div>${(e.gratitude || []).filter(Boolean).length ? `<p><i>Grateful for:</i> ${e.gratitude.filter(Boolean).map(esc).join(' · ')}</p>` : ''}${(e.tags || []).length ? `<p style="color:#777">${e.tags.map(t => '#' + esc(t)).join(' ')}</p>` : ''}<div class="p-photos">${(e.photos || []).map(p => `<img data-att="${p.id}">`).join('')}</div></div>`).join('');
+  pa.innerHTML = `<h1 style="font-family:Fraunces,serif;font-weight:400">My Diary</h1>` + list.map(e => `<div class="p-entry"><div class="p-date">${fmtLong(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''} ${e.mood ? MOODS[e.mood].e : ''} ${e.weather || ''} ${e.location ? '· ' + esc(e.location) : ''}</div><h2 ${langAttr(e)} ${e.lang === 'ur' ? 'style="font-family:\'Noto Nastaliq Urdu\',serif;line-height:2"' : ''}>${esc(e.title || 'Untitled')}</h2><div class="rich" ${langAttr(e)} ${e.lang === 'ur' ? 'style="font-family:\'Noto Nastaliq Urdu\',serif;line-height:2.3"' : ''}>${sanitize(e.html)}</div>${(e.gratitude || []).filter(Boolean).length ? `<p><i>Grateful for:</i> ${e.gratitude.filter(Boolean).map(esc).join(' · ')}</p>` : ''}${(e.tags || []).length ? `<p style="color:#777">${e.tags.map(t => '#' + esc(t)).join(' ')}</p>` : ''}<div class="p-photos">${(e.photos || []).map(p => `<img data-att="${p.id}">`).join('')}</div></div>`).join('');
   await Promise.all($$('img[data-att]', pa).map(async i => { i.src = await photoUrl(i.dataset.att); await i.decode().catch(() => {}); }));
   setTimeout(() => { window.print(); setTimeout(() => pa.innerHTML = '', 500); }, 100);
 }
@@ -1303,11 +1339,11 @@ function openReader(id) {
       <button class="icon-btn" data-del title="Delete">${ico('trash')}</button>
       <button class="btn primary sm" data-edit>${ico('pen')}Edit</button></div>
     <div class="reader"><div class="rd">${fmtLong(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''}</div>
-      <h2 class="rt">${esc(e.title || 'Untitled')}</h2>
+      <h2 class="rt" ${e.title ? langAttr(e) : ''}>${esc(e.title || 'Untitled')}</h2>
       <div class="meta" style="font-size:14px">${e.mood ? `<span class="chip">${MOODS[e.mood].e} ${MOODS[e.mood].n}</span>` : ''}${e.weather ? `<span class="chip">${e.weather} ${(WEATHER.find(w => w[0] === e.weather) || [])[1] || ''}</span>` : ''}${e.location ? `<span class="chip">${ico('pin')}${esc(e.location)}</span>` : ''}</div>
-      <div class="reader-body rich">${sanitize(e.html) || '<p class="muted">No words — just a moment.</p>'}</div>
+      <div class="reader-body rich" ${langAttr(e)}>${sanitize(e.html) || '<p class="muted">No words — just a moment.</p>'}</div>
       ${(e.photos || []).length ? `<div class="r-photos">${e.photos.map(p => `<div class="ph"><img data-att="${p.id}" alt=""></div>`).join('')}</div>` : ''}
-      ${(e.gratitude || []).filter(Boolean).length ? `<div class="box" style="margin-top:22px"><h4>${ico('heart')}Grateful for</h4>${e.gratitude.filter(Boolean).map((g, k) => `<div style="font-family:var(--write);font-size:17px;padding:4px 0"><span style="color:var(--accent);font-family:var(--display);font-style:italic">${k + 1}.</span> ${esc(g)}</div>`).join('')}</div>` : ''}
+      ${(e.gratitude || []).filter(Boolean).length ? `<div class="box" style="margin-top:22px"><h4>${ico('heart')}Grateful for</h4>${e.gratitude.filter(Boolean).map((g, k) => `<div dir="auto" ${e.lang === 'ur' ? 'lang="ur" style="font-family:var(--urdu),serif;font-size:17px;line-height:2.1;padding:4px 0"' : 'style="font-family:var(--write);font-size:17px;padding:4px 0"'}><span style="color:var(--accent);font-family:var(--display);font-style:italic">${k + 1}.</span> ${esc(g)}</div>`).join('')}</div>` : ''}
       ${(e.tags || []).length ? `<div class="chips" style="margin-top:20px">${e.tags.map(t => `<span class="chip tag">${esc(t)}</span>`).join('')}</div>` : ''}
       <p class="muted" style="font-size:12px;margin-top:26px">${wordCount(e.text || '')} words · last edited ${new Date(e.updatedAt).toLocaleString()}</p></div></div>`, 'scrim reader-l');
   loadPhotos(d);
@@ -1329,13 +1365,15 @@ function lightbox(src) { const d = layer(`<img src="${src}" alt="">`, 'lightbox'
    ===================================================================== */
 function openEditor(id, date) {
   const base = id ? S.data.entries[id] : null;
-  S.editing = base ? JSON.parse(JSON.stringify(base)) : { id: uid(), date: date || todayStr(), time: date && date !== todayStr() ? '' : nowTime(), title: '', html: '', text: '', mood: null, weather: '', location: '', tags: [], gratitude: ['', '', ''], photos: [], fav: false, createdAt: Date.now(), updatedAt: Date.now() };
+  S.editing = base ? JSON.parse(JSON.stringify(base)) : { id: uid(), date: date || todayStr(), time: date && date !== todayStr() ? '' : nowTime(), title: '', html: '', text: '', lang: prefs.lang || 'en', mood: null, weather: '', location: '', tags: [], gratitude: ['', '', ''], photos: [], fav: false, createdAt: Date.now(), updatedAt: Date.now() };
   S.editing.gratitude = S.editing.gratitude || ['', '', ''];
   const e = S.editing; const ed = $('#editor');
   ed.innerHTML = `<div class="ed-top">
       <button class="icon-btn" data-ed="close" title="Close (Esc)">${ico('x')}</button>
       <input type="date" id="edDate" value="${e.date}" max="${todayStr()}"><input type="time" id="edTime" value="${e.time || ''}" class="hide-m">
-      <span class="ed-status" id="edStatus">${base ? 'Saved' : 'New entry'}</span><span class="spacer"></span>
+      <div class="seg lang-seg" id="edLang" title="Writing language"><button data-lang="en">EN</button><button data-lang="ur">اردو</button></div>
+      <button class="icon-btn" data-ed="kbd" id="kbdBtn" title="Urdu phonetic typing" hidden>⌨</button>
+      <span class="ed-status hide-m" id="edStatus">${base ? 'Saved' : 'New entry'}</span><span class="spacer"></span>
       <button class="icon-btn" data-ed="prompt" title="Writing prompt">${ico('sparkle')}</button>
       <button class="icon-btn ${e.fav ? 'on' : ''}" data-ed="fav" title="Favourite">${ico('star')}</button>
       <button class="btn primary sm" data-ed="done">Done</button></div>
@@ -1354,7 +1392,7 @@ function openEditor(id, date) {
         <button data-cmd="insertUnorderedList" title="Bullet list">•≡</button><button data-cmd="insertOrderedList" title="Numbered list">1.</button><button data-cmd="insertHorizontalRule" title="Divider">✦</button>
         <span class="sep"></span><button data-ed="photo" title="Add photos">${ico('image')}</button><button data-cmd="removeFormat" title="Clear formatting" style="font-size:12px">Tx</button>
       </div>
-      <div class="ed-body rich" id="edBody" contenteditable="true" spellcheck="true" data-ph="Dear diary…">${sanitize(e.html)}</div>
+      <div class="ed-body rich" id="edBody" contenteditable="true" spellcheck="true" data-ph="Dear diary…" dir="auto">${sanitize(e.html)}</div>
       <input type="file" id="edFile" accept="image/*" multiple hidden>
       <div class="ed-photos" id="edPhotos"></div>
       <div class="ed-extra">
@@ -1364,12 +1402,14 @@ function openEditor(id, date) {
       <div class="ed-foot"><span id="edWords">0 words</span><span id="edRead"></span></div>
     </div></div>`;
   ed.hidden = false; hydrateIcons(ed);
-  renderEdTags(); renderEdPhotos(); updateCounts();
+  renderEdTags(); renderEdPhotos(); updateCounts(); applyEdLang();
   const body = $('#edBody');
+  $('#edLang').onclick = ev => { const b = ev.target.closest('[data-lang]'); if (!b || b.dataset.lang === e.lang) return; e.lang = b.dataset.lang; prefs.lang = e.lang; savePrefs(); applyEdLang(); touchEditing(); body.focus(); };
+  ed.addEventListener('keydown', urduKeys, true);
   setTimeout(() => (base ? body : $('#edTitle')).focus(), 80);
 
   $('#edTitle').oninput = ev => { e.title = ev.target.value; touchEditing(); };
-  $('#edDate').onchange = ev => { if (ev.target.value) { e.date = ev.target.value; $('#edDl').textContent = fmtLong(e.date); touchEditing(); } };
+  $('#edDate').onchange = ev => { if (ev.target.value) { e.date = ev.target.value; applyEdLang(); touchEditing(); } };
   $('#edTime').onchange = ev => { e.time = ev.target.value; touchEditing(); };
   $('#edWeather').onchange = ev => { e.weather = ev.target.value; touchEditing(); };
   $('#edLoc').oninput = ev => { e.location = ev.target.value; touchEditing(); };
@@ -1392,8 +1432,39 @@ function openEditor(id, date) {
     if (k === 'close' || k === 'done') closeEditor();
     else if (k === 'fav') { e.fav = !e.fav; a.classList.toggle('on', e.fav); touchEditing(); }
     else if (k === 'photo') $('#edFile').click();
+    else if (k === 'kbd') urduKeyboardHelp();
     else if (k === 'prompt') { const p = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; $('#edPrompt').innerHTML = `<div class="prompt-pill">${ico('sparkle')}<span style="flex:1">${esc(p)}</span><button class="link" style="font-family:var(--ui);font-style:normal;font-size:13px" id="usePrompt">Use</button></div>`; $('#usePrompt').onclick = () => { body.focus(); document.execCommand('insertHTML', false, `<h3>${esc(p)}</h3><p><br></p>`); $('#edPrompt').innerHTML = ''; body.oninput(); }; }
   };
+}
+function applyEdLang() {
+  const e = S.editing; const ur = e.lang === 'ur'; const ph = ur ? UR_PH : EN_PH;
+  $$('#edLang button').forEach(b => b.classList.toggle('on', b.dataset.lang === e.lang));
+  const set = (el, p) => { if (!el) return; if (ur) { el.lang = 'ur'; el.dir = 'rtl'; } else { el.removeAttribute('lang'); el.dir = 'auto'; } if (p !== undefined) { if (el.isContentEditable) el.dataset.ph = p; else el.placeholder = p; } };
+  set($('#edTitle'), ph.title); set($('#edBody'), ph.body); set($('#edLoc'), ph.loc); set($('#edDl'));
+  $$('[data-g]').forEach(i => set(i, ph.grat[+i.dataset.g]));
+  $('#edDl').textContent = ur ? pd(e.date).toLocaleDateString('ur-PK', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : fmtLong(e.date);
+  const kb = $('#kbdBtn'); kb.hidden = !ur; kb.classList.toggle('kbd-on', !!prefs.phonetic); kb.title = 'Urdu phonetic typing: ' + (prefs.phonetic ? 'ON' : 'OFF');
+}
+function urduKeys(ev) {
+  const e = S.editing;
+  if (!e || e.lang !== 'ur' || !prefs.phonetic || ev.ctrlKey || ev.metaKey || ev.altKey || ev.isComposing) return;
+  const t = ev.target;
+  if (!(t.id === 'edBody' || t.id === 'edTitle' || t.id === 'edLoc' || t.id === 'tagIn' || t.dataset.g !== undefined)) return;
+  if (t.id === 'tagIn' && ev.key === ',') return;
+  const ch = UR_MAP[ev.key]; if (!ch) return;
+  ev.preventDefault();
+  if (t.isContentEditable) document.execCommand('insertText', false, ch);
+  else { t.setRangeText(ch, t.selectionStart, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input', { bubbles: true })); }
+}
+function urduKeyboardHelp() {
+  const d = layer(`<div class="modal" style="width:min(560px,100%)"><h3>Urdu phonetic typing</h3>
+    <p>Type Urdu on your normal English keyboard — each key gives the Urdu letter that sounds like it. Hold <b>Shift</b> for the second letter. If you already use an Urdu keyboard (e.g. on iPhone), turn this off.</p>
+    <div class="set-row" style="border:0;padding:4px 0"><div class="t"><b>Phonetic typing</b><span>Laptop / PC keyboard</span></div><button class="switch ${prefs.phonetic ? 'on' : ''}" id="phSw"></button></div>
+    <div class="kmap">${Object.entries(UR_MAP).map(([k, v]) => `<div><b>${esc(k)}</b><span>${'ًٌَُِّٰ'.includes(v) ? '◌' + v : v}</span></div>`).join('')}</div>
+    <p class="muted" style="font-size:12.5px;margin:0">Examples: <code>miN</code> → <span style="font-family:var(--urdu)">میں</span> · <code>Ap</code> → <span style="font-family:var(--urdu)">آپ</span> · <code>xkrih</code> → <span style="font-family:var(--urdu)">شکریہ</span> · <code>pakstan</code> → <span style="font-family:var(--urdu)">پاکستان</span></p>
+    <div class="acts"><button class="btn primary" data-x>Done</button></div></div>`);
+  $('#phSw', d).onclick = ev => { prefs.phonetic = !prefs.phonetic; savePrefs(); ev.currentTarget.classList.toggle('on', prefs.phonetic); applyEdLang(); };
+  d.onclick = ev => { if (ev.target === d || ev.target.closest('[data-x]')) { closeLayer(d); const b = $('#edBody'); b && b.focus(); } };
 }
 function isEmpty(e) { return !e.title.trim() && !(e.text || '').trim() && !(e.photos || []).length && !(e.gratitude || []).some(g => g && g.trim()); }
 function touchEditing() {
